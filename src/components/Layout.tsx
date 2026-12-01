@@ -1,153 +1,195 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X, ArrowRight, Linkedin, Instagram, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
-import { Container, ButtonLink, Eyebrow } from "./ui";
-import { company, services } from "../content";
+import { Container, Eyebrow, Reveal } from "./ui";
+import { SmoothScroll } from "./fx";
+import { paths } from "../content";
+import { useSite } from "../lib/site";
 
 const navItems = [
-  { to: "/sluzby", label: "Služby" },
-  { to: "/odvetvi", label: "Odvětví" },
-  { to: "/reference", label: "Reference" },
-  { to: "/o-nas", label: "O nás" },
-  { to: "/kariera", label: "Kariéra" },
+  { to: "/sluzby", label: "Co děláme" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/kontakt", label: "Kontakt" },
 ];
 
+/** Přepínač jazyků. EN je zatím neaktivní, dokud nebude anglická verze. */
+function LangSwitch({ onDark }: { onDark: boolean }) {
+  const base = "px-2.5 py-1 rounded-full text-xs font-semibold transition-colors";
+  return (
+    <div className={`flex items-center rounded-full border p-0.5 ${onDark ? "border-white/20" : "border-ink/15"}`} role="group" aria-label="Jazyk">
+      <span className={`${base} ${onDark ? "bg-white text-ink" : "bg-ink text-white"}`} aria-current="true">CZ</span>
+      <span className={`${base} cursor-not-allowed ${onDark ? "text-white/40" : "text-ink/35"}`} title="Anglická verze se připravuje" aria-disabled="true">EN</span>
+    </div>
+  );
+}
+
 function Nav() {
+  const { company } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
+  // Všechny stránky začínají tmavým úvodem → navigace je bílá, dokud se neodscrolluje.
+  const onDark = !scrolled && !open;
+  useEffect(() => { document.documentElement.style.overflow = open ? "hidden" : ""; }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || open ? "bg-ink/85 backdrop-blur-xl border-b border-white/10" : "bg-transparent"}`}>
-      <Container className={`flex items-center justify-between transition-all ${scrolled ? "h-16" : "h-20"}`}>
-        <Link to="/" aria-label="digifire — domů"><Logo /></Link>
-        <nav className="hidden lg:flex items-center gap-9">
-          {navItems.map((i) => (
-            <NavLink key={i.to} to={i.to} className={({ isActive }) => `text-[15px] font-medium transition-colors ${isActive ? "text-white" : "text-white/65 hover:text-white"}`}>
-              {i.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="hidden lg:block">
-          <ButtonLink to="/kontakt" variant="light" className="!py-2.5 !px-5 !text-sm">Probrat projekt</ButtonLink>
-        </div>
-        <button onClick={() => setOpen(!open)} className="lg:hidden p-2 -mr-2 text-white" aria-label="Menu">
-          {open ? <X /> : <Menu />}
-        </button>
-      </Container>
+    <>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "bg-paper/90 backdrop-blur-md border-b border-ink/10" : ""}`}>
+        <Container className="relative flex items-center justify-between h-[72px]">
+          <Link to="/" aria-label="digifire — domů"><Logo dark={!onDark} /></Link>
+          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            {navItems.map((i) => (
+              <NavLink key={i.to} to={i.to} className={({ isActive }) => `text-[15px] font-medium transition-colors ${onDark ? (isActive ? "text-white" : "text-white/70 hover:text-white") : (isActive ? "text-ink" : "text-ink/60 hover:text-ink")}`}>
+                {i.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <LangSwitch onDark={onDark} />
+            <button onClick={() => setOpen(!open)} className={`md:hidden w-11 h-11 rounded-full border flex flex-col items-center justify-center gap-1.5 ${onDark ? "border-white/25" : "border-ink/15"}`} aria-label="Menu">
+              <span className={`block h-0.5 w-5 transition-transform ${onDark ? "bg-white" : "bg-ink"} ${open ? "translate-y-1 rotate-45" : ""}`} />
+              <span className={`block h-0.5 w-5 transition-transform ${onDark ? "bg-white" : "bg-ink"} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
+            </button>
+          </div>
+        </Container>
+      </header>
+
       <AnimatePresence>
         {open && (
-          <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="lg:hidden overflow-hidden">
-            <Container className="py-6 flex flex-col gap-1">
-              {[...navItems, { to: "/kontakt", label: "Kontakt" }].map((i) => (
-                <Link key={i.to} to={i.to} className="py-3 text-2xl font-display font-semibold text-white border-b border-white/10 flex justify-between items-center">
-                  {i.label} <ArrowRight className="w-5 h-5 text-ember" />
-                </Link>
-              ))}
-            </Container>
-          </motion.nav>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-paper pt-28 px-6 flex flex-col">
+            {navItems.map((i, idx) => (
+              <motion.div key={i.to} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + idx * 0.05 }}>
+                <Link to={i.to} className="block py-4 border-b border-ink/10 t-h2">{i.label}</Link>
+              </motion.div>
+            ))}
+            <div className="mt-auto pb-10 text-muted text-sm">{company.email} · {company.city}</div>
+          </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
 
+/** Plný závěr úvodní stránky: „S čím přicházíte?“ se dvěma cestami. Plynule přechází do patičky. */
+export function CtaPaths() {
+  return (
+    <section className="relative overflow-hidden bg-ink text-white pt-20 sm:pt-28 pb-16 sm:pb-20">
+      <div className="absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"><div className="absolute inset-0 bg-grid" /></div>
+      <div className="absolute -top-40 -right-40 w-[700px] h-[600px] rounded-full bg-ember/20 blur-[150px] pointer-events-none" />
+      <Container className="relative">
+        <Reveal className="max-w-3xl">
+          <Eyebrow light>Pojďme se spojit</Eyebrow>
+          <h2 className="mt-3 t-h2">S čím přicházíte?</h2>
+        </Reveal>
+        <div className="mt-10 grid md:grid-cols-2 gap-5">
+          {paths.map((p, i) => {
+            const fire = i === 0;
+            return (
+              <Reveal key={p.tag} delay={i * 0.08}>
+                <div className={`flex flex-col h-full rounded-[28px] p-8 sm:p-10 text-ink ${fire ? "bg-sand" : "bg-white"}`}>
+                  <span className={`self-start rounded-full px-3.5 py-1 text-sm font-semibold ${fire ? "bg-ember/10 text-ember" : "bg-ink/5"}`}>{p.tag}</span>
+                  <h3 className="mt-7 t-h3 sm:text-4xl">{p.title}</h3>
+                  <p className="mt-3 t-lead flex-1 text-muted">{p.text}</p>
+                  <Link to={`/kontakt?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
+                    {p.cta} <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+        <p className="mt-10 text-center text-white/60">
+          Nevíte, kam se zařadit?{" "}
+          <Link to="/kontakt" className="group inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-ember hover:text-ember">
+            Napište nám pár vět <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </p>
+      </Container>
+    </section>
+  );
+}
+
+/** Krátký závěr podstránek: jeden řádek s výzvou nad patičkou. */
 export function CtaBand() {
   return (
-    <section className="bg-paper py-20 sm:py-28">
+    <section className="bg-ink text-white pt-16 sm:pt-20 pb-10">
       <Container>
-        <div className="relative overflow-hidden rounded-[32px] bg-ink text-white px-8 py-16 sm:px-16 sm:py-20">
-          <div className="absolute -bottom-40 -right-20 w-[520px] h-[520px] rounded-full bg-ember/40 blur-[120px]" />
-          <div className="relative grid lg:grid-cols-[1.4fr_1fr] gap-10 items-end">
-            <div>
-              <Eyebrow light>Pojďme do toho</Eyebrow>
-              <h2 className="mt-5 text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.02]">
-                Máte nápad nebo problém?<br /><span className="text-fire">Zapalme to spolu.</span>
-              </h2>
-            </div>
-            <div className="lg:text-right">
-              <p className="text-white/65 text-lg mb-8 lg:ml-auto max-w-md">Ozveme se do 24 hodin a navrhneme úvodní konzultaci zdarma. Bez závazků, bez prodejních triků.</p>
-              <ButtonLink to="/kontakt">Domluvit konzultaci</ButtonLink>
-            </div>
-          </div>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-white/10">
+          <h2 className="t-h2">Máte projekt? <span className="text-ember">Pojďme to probrat.</span></h2>
+          <Link to="/kontakt" className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-white hover:text-ink transition-colors">
+            Zapálit projekt <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </Container>
     </section>
   );
 }
 
-function Footer() {
+function Footer({ flush }: { flush: boolean }) {
+  const { company } = useSite();
+  const socials = [
+    { I: Facebook, label: "Facebook", href: company.social.facebook },
+    { I: Instagram, label: "Instagram", href: company.social.instagram },
+    { I: Linkedin, label: "LinkedIn", href: company.social.linkedin },
+  ];
   return (
-    <footer className="bg-ink text-white pt-20 pb-10">
+    <footer className={`bg-ink text-white pb-8 ${flush ? "pt-6" : "pt-16"}`}>
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
           <div>
             <Logo />
-            <p className="mt-6 text-white/55 max-w-sm leading-relaxed">
-              Digitální agentura, která spojuje strategii, design, technologie a AI. Pomáháme firmám v Česku i Evropě růst rychleji a chytřeji.
-            </p>
-            <div className="mt-8 space-y-2 text-white/80">
-              <a href={`mailto:${company.email}`} className="flex items-center gap-3 hover:text-ember"><Mail className="w-4 h-4" />{company.email}</a>
-              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-ember"><Phone className="w-4 h-4" />{company.phone}</a>
+            <p className="mt-1 font-hand text-[1.7rem] leading-none text-ember">{company.tagline}</p>
+            <p className="mt-3 flex items-center gap-2 text-sm text-white/50"><MapPin className="w-3.5 h-3.5" />{company.address} · {company.area}</p>
+          </div>
+          <div className="flex flex-col md:items-end gap-4">
+            <div className="flex flex-col md:items-end gap-2.5 text-white/85">
+              <a href={`mailto:${company.email}`} className="flex items-center gap-2.5 hover:text-ember transition-colors"><Mail className="w-4 h-4" />{company.email}</a>
+              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex items-center gap-2.5 hover:text-ember transition-colors"><Phone className="w-4 h-4" />{company.phone}</a>
+            </div>
+            <div className="flex gap-3">
+              {socials.map(({ I, label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                  className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center hover:bg-ember hover:border-ember transition-colors">
+                  <I className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
-          <div>
-            <h4 className="text-sm uppercase tracking-[0.2em] text-white/40 mb-5">Služby</h4>
-            <ul className="space-y-3 text-white/75">
-              {services.slice(0, 6).map((s) => <li key={s.slug}><Link to={`/sluzby/${s.slug}`} className="hover:text-ember">{s.title}</Link></li>)}
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-sm uppercase tracking-[0.2em] text-white/40 mb-5">&nbsp;</h4>
-            <ul className="space-y-3 text-white/75">
-              {services.slice(6).map((s) => <li key={s.slug}><Link to={`/sluzby/${s.slug}`} className="hover:text-ember">{s.title}</Link></li>)}
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-sm uppercase tracking-[0.2em] text-white/40 mb-5">Společnost</h4>
-            <ul className="space-y-3 text-white/75">
-              <li><Link to="/o-nas" className="hover:text-ember">O nás</Link></li>
-              <li><Link to="/reference" className="hover:text-ember">Reference</Link></li>
-              <li><Link to="/odvetvi" className="hover:text-ember">Odvětví</Link></li>
-              <li><Link to="/kariera" className="hover:text-ember">Kariéra</Link></li>
-              <li><Link to="/kontakt" className="hover:text-ember">Kontakt</Link></li>
-            </ul>
-            <h4 className="text-sm uppercase tracking-[0.2em] text-white/40 mt-10 mb-4">Kanceláře</h4>
-            <p className="text-white/75">{company.offices.map((o) => o.city).join(" · ")}</p>
-          </div>
         </div>
-        <div className="mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-6 justify-between text-sm text-white/40">
-          <span>© {new Date().getFullYear()} {company.legal}. Všechna práva vyhrazena.</span>
-          <div className="flex items-center gap-6">
-            <Link to="/ochrana-osobnich-udaju" className="hover:text-white">Ochrana osobních údajů</Link>
-            <a href="#" aria-label="LinkedIn" className="hover:text-white"><Linkedin className="w-4 h-4" /></a>
-            <a href="#" aria-label="Instagram" className="hover:text-white"><Instagram className="w-4 h-4" /></a>
-          </div>
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/40">
+          <span>© {new Date().getFullYear()} {company.legal}</span>
+          <Link to="/ochrana-osobnich-udaju" className="hover:text-white transition-colors">Ochrana osobních údajů</Link>
         </div>
       </Container>
     </footer>
   );
 }
 
-export function SiteLayout({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+export function SiteLayout({ children, cta = "short" }: { children: ReactNode; cta?: "full" | "short" | false }) {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.querySelector(hash);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 50);
+  }, [hash]);
   return (
     <div className="min-h-screen flex flex-col">
+      <SmoothScroll />
       <Nav />
       <main className="flex-1">{children}</main>
-      {cta && <CtaBand />}
-      <Footer />
+      {cta === "full" && <CtaPaths />}
+      {cta === "short" && <CtaBand />}
+      <Footer flush={!!cta} />
     </div>
   );
 }

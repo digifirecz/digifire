@@ -1,142 +1,137 @@
-import { useState } from "react";
+import { ToolIcon } from "../components/ToolIcon";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
-import { ArrowUpRight, Quote, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
-import { Container, Eyebrow, Reveal, ButtonLink, TextLink, Icon } from "../components/ui";
-import { services, industries, cases, stats, process, testimonials, techLogos } from "../content";
+import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from "../components/ui";
+import { SplitReveal } from "../components/fx";
+import { services, paths, process, values, images, tools } from "../content";
+import { useSite } from "../lib/site";
+import { ReferenceCard } from "../components/ReferenceCard";
+import { ServiceCard } from "../components/ServiceCard";
 
-const categories = ["Vše", "Strategie", "Experience", "Technologie", "Růst"] as const;
+/** Jednotný nadpis sekce: malý štítek + velký titulek + volitelný doprovodný text. */
+function SectionHead({ eyebrow, title, text, light = false }: { eyebrow: string; title: ReactNode; text?: string; light?: boolean }) {
+  return (
+    <Reveal className="max-w-3xl">
+      <Eyebrow light={light}>{eyebrow}</Eyebrow>
+      <h2 className="mt-3 t-h2">{title}</h2>
+      {text && <p className={`mt-5 t-lead ${light ? "text-white/65" : "text-muted"}`}>{text}</p>}
+    </Reveal>
+  );
+}
 
+/* 1 ---------- ÚVOD: co děláte? ---------- */
 function Hero() {
   return (
-    <section className="relative bg-ink text-white overflow-hidden">
+    <section className="relative overflow-hidden bg-ink text-white">
+      {/* Pozadí: jemná mřížka + oranžová záře */}
       <div className="absolute inset-0 bg-grid pointer-events-none" />
-      <div className="absolute -top-56 right-[-15%] w-[820px] h-[820px] rounded-full bg-ember/30 blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[-30%] left-[-10%] w-[520px] h-[520px] rounded-full bg-amber/10 blur-[140px] pointer-events-none" />
-      <Container className="relative pt-40 pb-20 sm:pt-48 sm:pb-28">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80">
-            <Sparkles className="w-4 h-4 text-amber" /> Nově: AI Readiness audit za 10 dní
-          </div>
-          <h1 className="mt-8 text-[44px] leading-[1] sm:text-7xl lg:text-[104px] font-bold tracking-[-0.045em] max-w-6xl">
-            Digitální růst,<br />který <span className="text-fire">hoří dlouho.</span>
-          </h1>
-          <p className="mt-8 text-lg sm:text-xl text-white/65 max-w-2xl leading-relaxed">
-            Proměňujeme AI, data a technologie ve skutečné obchodní výsledky. Strategie. Design. Vývoj. Provoz. Postaveno tak, aby to fungovalo — a škálovalo.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <ButtonLink to="/kontakt">Probrat projekt</ButtonLink>
-            <ButtonLink to="/sluzby" variant="outline">Naše služby</ButtonLink>
-          </div>
-        </motion.div>
+      <div className="absolute -top-48 -right-40 w-[760px] h-[760px] rounded-full bg-ember/25 blur-[150px] pointer-events-none" />
+      <div className="absolute -bottom-56 -left-40 w-[520px] h-[520px] rounded-full bg-ember/10 blur-[140px] pointer-events-none" />
 
-        <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 border-t border-white/10">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08} className={`pt-8 pb-2 pr-6 ${i % 2 ? "pl-6 border-l border-white/10" : ""} ${i === 2 ? "lg:pl-6 lg:border-l" : ""}`}>
-              <div className="font-display text-4xl sm:text-5xl font-bold tracking-tight">{s.value}</div>
-              <div className="mt-2 text-white font-medium">{s.label}</div>
-              <div className="text-sm text-white/45">{s.note}</div>
+      <Container className="relative pt-40 sm:pt-48 pb-24 sm:pb-32">
+        <div className="max-w-4xl">
+          <h1 className="t-display">
+            <SplitReveal text="Zapalujeme" delay={0.1} wordClass={() => "text-ember"} />
+            <br />
+            <SplitReveal text="digitální projekty." delay={0.25} />
+          </h1>
+          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-8 t-lead text-white/70 max-w-xl">
+            Rozjedeme nový projekt od nuly, nebo <Squiggle>posílíme ten</Squiggle>, který už běží. Weby, sítě, reklama, design i data.
+          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }} className="mt-10 flex flex-wrap items-center gap-3">
+            <ButtonLink to="/kontakt" variant="fire">Zapálit projekt</ButtonLink>
+            <ButtonLink to="/sluzby" variant="outline">Co děláme</ButtonLink>
+          </motion.div>
+          <p className="mt-8 text-sm text-white/55">Nezávazná konzultace zdarma · Odpověď do 24 hodin</p>
+        </div>
+      </Container>
+
+      {/* Šipka dolů: naznačuje, že stránka pokračuje */}
+      <motion.a
+        href="#co-delame"
+        aria-label="Pokračovat na Co děláme"
+        onClick={(e) => { e.preventDefault(); document.getElementById("co-delame")?.scrollIntoView({ behavior: "smooth" }); }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
+        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/25 text-white/80 flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
+      >
+        <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
+          <ArrowDown className="w-5 h-5" />
+        </motion.span>
+      </motion.a>
+    </section>
+  );
+}
+
+/* 2 ---------- CO DĚLÁME: co přesně umíte? ---------- */
+function Services() {
+  return (
+    <section id="co-delame" className="py-20 sm:py-28 bg-white border-b border-ink/10 scroll-mt-16">
+      <Container>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHead eyebrow="Co děláme" title="Celý váš digitál pod jednou střechou" text="Vše na míru vašim potřebám. Poradíme, co vám pomůže nejvíc." />
+          <Reveal className="shrink-0"><ButtonLink to="/sluzby" variant="outlineDark">Všechny služby</ButtonLink></Reveal>
+        </div>
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {services.map((s, i) => (
+            <Reveal key={s.slug} delay={(i % 4) * 0.06}>
+              <ServiceCard s={s} />
             </Reveal>
           ))}
         </div>
+        <ToolsMarquee />
       </Container>
     </section>
   );
 }
 
-function TechMarquee() {
-  const row = [...techLogos, ...techLogos];
+/* 2b ---------- PRACUJEME S: živý běžící pás nástrojů ---------- */
+function ToolsMarquee() {
+  const all = tools.flatMap((g) => g.items.map((name) => ({ name, group: g.group })));
+  const half = Math.ceil(all.length / 2);
+  const rows = [all.slice(0, half), all.slice(half)];
   return (
-    <section className="bg-ink border-t border-white/10 py-8 overflow-hidden">
-      <div className="flex w-max animate-marquee gap-16 pr-16">
-        {row.map((t, i) => (
-          <span key={i} className="font-display text-xl sm:text-2xl font-semibold text-white/30 whitespace-nowrap">{t}</span>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Intro() {
-  return (
-    <section className="py-24 sm:py-32">
-      <Container className="grid lg:grid-cols-[1fr_1.3fr] gap-12 items-start">
-        <Reveal><Eyebrow>Kdo jsme</Eyebrow></Reveal>
-        <Reveal delay={0.1}>
-          <p className="font-display text-3xl sm:text-[42px] leading-[1.15] tracking-[-0.025em] font-medium">
-            Jsme kompletní digitální partner. <span className="text-muted">Spojujeme strategy, designéry, vývojáře a datové specialisty do jednoho týmu, který přebírá odpovědnost za výsledek — od první myšlenky po provoz.</span>
-          </p>
-          <div className="mt-10"><TextLink to="/o-nas">Více o nás</TextLink></div>
-        </Reveal>
-      </Container>
-    </section>
-  );
-}
-
-function ServicesGrid() {
-  const [cat, setCat] = useState<(typeof categories)[number]>("Vše");
-  const list = cat === "Vše" ? services : services.filter((s) => s.category === cat);
-  return (
-    <section className="pb-24 sm:pb-32">
-      <Container>
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <Reveal>
-            <Eyebrow>Služby</Eyebrow>
-            <h2 className="mt-5 text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.02]">Váš kompletní<br />digitální partner</h2>
-          </Reveal>
-          <div className="flex flex-wrap gap-2">
-            {categories.map((c) => (
-              <button key={c} onClick={() => setCat(c)} className={`px-4 py-2 rounded-full text-sm font-medium border transition-all ${cat === c ? "bg-ink text-white border-ink" : "border-ink/15 text-ink/70 hover:border-ink/40"}`}>
-                {c}
-              </button>
+    <div className="mt-14 pt-10 border-t border-ink/10">
+      <div className="text-sm font-semibold">Pracujeme s</div>
+      <div className="mt-6 space-y-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        {rows.map((row, r) => (
+          <div key={r} className="group/row flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1}
+                className={`flex shrink-0 gap-3 pr-3 animate-marquee-full group-hover/row:[animation-play-state:paused] ${r === 1 ? "[animation-direction:reverse]" : ""}`}>
+                {row.map((t) => (
+                  <span key={t.name} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-paper border border-ink/10 px-4 py-2.5">
+                    <ToolIcon name={t.name} />
+                    <span className="font-display font-semibold">{t.name}</span>
+                    <span className="text-xs text-muted">{t.group}</span>
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
-        </div>
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-ink/10 rounded-3xl overflow-hidden border border-ink/10">
-          {list.map((s) => (
-            <motion.div layout key={s.slug} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <Link to={`/sluzby/${s.slug}`} className="group relative flex flex-col h-full bg-paper p-8 sm:p-10 hover:bg-white transition-colors">
-                <div className="flex justify-between items-start">
-                  <div className="w-12 h-12 rounded-2xl bg-ink text-white flex items-center justify-center group-hover:bg-ember transition-colors">
-                    <Icon name={s.icon} />
-                  </div>
-                  <ArrowUpRight className="w-5 h-5 text-ink/30 group-hover:text-ember transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-                <div className="mt-10 text-xs uppercase tracking-[0.18em] text-muted">{s.category}</div>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight">{s.title}</h3>
-                <p className="mt-3 text-muted leading-relaxed">{s.short}</p>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-      </Container>
-    </section>
+        ))}
+      </div>
+    </div>
   );
 }
 
-function Industries() {
+/* 3 ---------- PROČ MY: proč zrovna vy? ---------- */
+function WhyUs() {
   return (
-    <section className="bg-ink text-white py-24 sm:py-32">
+    <section className="py-20 sm:py-28">
       <Container>
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-10 mb-16">
-          <Reveal>
-            <Eyebrow light>Odvětví</Eyebrow>
-            <h2 className="mt-5 text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.02]">Každá roadmapa má zkratku. <span className="text-white/40">My ji najdeme první.</span></h2>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:pt-14">
-            <p className="text-white/60 text-lg leading-relaxed">Rozumíme specifikům odvětví, ve kterých naši klienti podnikají. Díky tomu nemusíme začínat od nuly a víme, která řešení opravdu fungují.</p>
-            <div className="mt-6"><TextLink to="/odvetvi" light>Všechna odvětví</TextLink></div>
-          </Reveal>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHead eyebrow="Proč s námi spolupracovat" title={<>Hezké. A hlavně <Squiggle>funkční</Squiggle>.</>} />
+          <Reveal className="shrink-0"><ButtonLink to="/portfolio" variant="outlineDark">Prohlédnout portfolio</ButtonLink></Reveal>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {industries.slice(0, 4).map((ind, i) => (
-            <Reveal key={ind.title} delay={i * 0.06}>
-              <Link to="/odvetvi" className="group block h-full rounded-3xl bg-ink-2 border border-white/10 p-8 hover:border-ember/60 transition-colors">
-                <Icon name={ind.icon} className="w-8 h-8 text-ember" />
-                <h3 className="mt-16 text-2xl font-semibold">{ind.title}</h3>
-                <p className="mt-3 text-white/55 text-[15px] leading-relaxed line-clamp-4">{ind.text}</p>
-              </Link>
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {values.map((v, i) => (
+            <Reveal key={v.title} delay={i * 0.06}>
+              <span className="w-12 h-12 rounded-2xl bg-ember/10 text-ember flex items-center justify-center"><Icon name={v.icon} /></span>
+              <h3 className="mt-5 t-h4">{v.title}</h3>
+              <p className="mt-2 text-muted leading-relaxed">{v.text}</p>
             </Reveal>
           ))}
         </div>
@@ -145,98 +140,19 @@ function Industries() {
   );
 }
 
-function Cases() {
-  return (
-    <section className="py-24 sm:py-32">
-      <Container>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-          <Reveal>
-            <Eyebrow>Reference</Eyebrow>
-            <h2 className="mt-5 text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.02]">Výsledky, které<br />se dají změřit</h2>
-          </Reveal>
-          <ButtonLink to="/reference" variant="outlineDark">Všechny reference</ButtonLink>
-        </div>
-        <div className="grid lg:grid-cols-2 gap-6">
-          {cases.slice(0, 2).map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.1}>
-              <Link to="/reference" className="group block">
-                <div className={`relative aspect-[16/11] rounded-3xl bg-gradient-to-br ${c.color} overflow-hidden p-8 flex flex-col justify-between text-white`}>
-                  <div className="absolute inset-0 bg-grid opacity-60" />
-                  <span className="relative self-start rounded-full bg-white/15 backdrop-blur px-3 py-1 text-sm">{c.industry}</span>
-                  <div className="relative grid grid-cols-2 gap-4">
-                    {c.metrics.map((m) => (
-                      <div key={m.label}>
-                        <div className="font-display text-5xl sm:text-6xl font-bold tracking-tight">{m.value}</div>
-                        <div className="text-white/80 text-sm mt-1">{m.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-6 flex justify-between gap-6">
-                  <div>
-                    <div className="text-sm text-muted">{c.client}</div>
-                    <h3 className="mt-1 text-2xl font-semibold tracking-tight group-hover:text-ember transition-colors">{c.title}</h3>
-                  </div>
-                  <ArrowUpRight className="w-6 h-6 shrink-0 mt-6 text-ink/30 group-hover:text-ember" />
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function AiBlock() {
-  return (
-    <section className="pb-24 sm:pb-32">
-      <Container>
-        <div className="rounded-[32px] bg-sand p-8 sm:p-16 grid lg:grid-cols-2 gap-12 items-center">
-          <Reveal>
-            <Eyebrow>AI výhoda</Eyebrow>
-            <h2 className="mt-5 text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.05]">AI, která šetří čas a peníze. Ne jen slajdy.</h2>
-            <p className="mt-6 text-muted text-lg leading-relaxed">Za 10 pracovních dní zmapujeme vaše procesy, najdeme use-casy s nejvyšší návratností a připravíme plán nasazení včetně odhadu úspor. Výstupem je konkrétní roadmapa, ne obecná prezentace.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <ButtonLink to="/sluzby/ai-a-data">AI & data</ButtonLink>
-              <ButtonLink to="/kontakt" variant="outlineDark">Objednat AI audit</ButtonLink>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { v: "10 dní", l: "od workshopu po roadmapu" },
-                { v: "40 %", l: "průměrná úspora času v procesu" },
-                { v: "3–6 měs.", l: "typická návratnost investice" },
-                { v: "AI Act", l: "governance a soulad v ceně" },
-              ].map((x) => (
-                <div key={x.l} className="rounded-2xl bg-paper p-6">
-                  <div className="font-display text-3xl font-bold tracking-tight text-ember">{x.v}</div>
-                  <div className="mt-2 text-sm text-muted">{x.l}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
+/* 4 ---------- POSTUP: jak to bude vypadat? ---------- */
 function Process() {
   return (
-    <section className="pb-24 sm:pb-32">
+    <section id="jak-pracuji" className="py-20 sm:py-28 bg-white border-y border-ink/10 scroll-mt-20">
       <Container>
-        <Reveal>
-          <Eyebrow>Jak pracujeme</Eyebrow>
-          <h2 className="mt-5 text-4xl sm:text-6xl font-bold tracking-[-0.04em] leading-[1.02] max-w-3xl">Od nápadu k výsledku ve čtyřech krocích</h2>
-        </Reveal>
-        <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <SectionHead eyebrow="Jak pracujeme" title="Čtyři kroky ke spuštění" />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
           {process.map((p, i) => (
-            <Reveal key={p.step} delay={i * 0.08} className="border-t-2 border-ink pt-6">
-              <div className="font-display text-ember font-bold">{p.step}</div>
-              <h3 className="mt-3 text-2xl font-semibold">{p.title}</h3>
-              <p className="mt-3 text-muted leading-relaxed">{p.text}</p>
+            <Reveal key={p.step} delay={i * 0.06} className="relative pt-8 border-t border-ink/15">
+              <span className="absolute -top-[7px] left-0 w-3.5 h-3.5 rounded-full bg-ember" />
+              <div className="t-step">{p.step}</div>
+              <h3 className="mt-2 t-h3">{p.title}</h3>
+              <p className="mt-2 text-muted leading-relaxed">{p.text}</p>
             </Reveal>
           ))}
         </div>
@@ -245,17 +161,64 @@ function Process() {
   );
 }
 
-function Testimonials() {
+/* 5 ---------- REFERENCE: máte to za sebou? (zobrazí se po doplnění v content.ts) ---------- */
+function References() {
+  const { references } = useSite();
+  if (references.length === 0) return null;
   return (
-    <section className="pb-8">
-      <Container className="grid lg:grid-cols-2 gap-6">
-        {testimonials.map((t, i) => (
-          <Reveal key={i} delay={i * 0.1} className="rounded-3xl bg-white border border-ink/10 p-8 sm:p-12">
-            <Quote className="w-8 h-8 text-ember" />
-            <p className="mt-6 font-display text-2xl leading-snug tracking-tight">„{t.quote}“</p>
-            <div className="mt-8 text-sm"><span className="font-semibold">{t.name}</span><span className="text-muted"> · {t.company}</span></div>
-          </Reveal>
-        ))}
+    <section className="py-20 sm:py-28">
+      <Container>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHead eyebrow="Portfolio" title={<>Projekty, které <Squiggle>hoří</Squiggle></>} />
+          <Reveal className="shrink-0"><ButtonLink to="/portfolio" variant="outlineDark">Celé portfolio</ButtonLink></Reveal>
+        </div>
+        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {references.slice(0, 3).map((r, i) => (
+            <Reveal key={r.title} delay={i * 0.08}><ReferenceCard r={r} /></Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* 5b ---------- RECENZE (jen skutečné; zobrazí se po doplnění) ---------- */
+function Testimonials() {
+  const { company, testimonials } = useSite();
+  if (testimonials.length === 0) return null;
+  return (
+    <section className="pb-20 sm:pb-28">
+      <Container>
+        <SectionHead eyebrow="Recenze" title="Co říkají klienti" />
+        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name} delay={i * 0.06} className="flex flex-col rounded-3xl bg-white border border-ink/10 p-7">
+              <p className="t-h4 font-medium leading-snug flex-1">„{t.quote}“</p>
+              <div className="mt-6 flex items-center gap-3">
+                {t.photo ? <img src={t.photo} alt="" className="w-11 h-11 rounded-full object-cover" /> : <span className="w-11 h-11 rounded-full bg-ember text-white flex items-center justify-center font-semibold">{t.name[0]}</span>}
+                <span><span className="block font-semibold">{t.name}</span><span className="text-sm text-muted">{t.role}, {t.company}</span></span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* 1b ---------- LOGA KLIENTŮ (zobrazí se po doplnění) ---------- */
+function ClientLogos() {
+  const { clients } = useSite();
+  if (clients.length === 0) return null;
+  return (
+    <section className="pt-14 sm:pt-16">
+      <Container>
+        <p className="text-sm text-muted text-center">Důvěřují nám</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
+          {clients.map((c) => c.logo
+            ? <img key={c.name} src={c.logo} alt={c.name} className="h-8 w-auto opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition" />
+            : <span key={c.name} className="font-display text-xl font-bold text-ink/40">{c.name}</span>)}
+        </div>
       </Container>
     </section>
   );
@@ -263,15 +226,13 @@ function Testimonials() {
 
 export default function Home() {
   return (
-    <SiteLayout>
+    <SiteLayout cta="full">
       <Hero />
-      <TechMarquee />
-      <Intro />
-      <ServicesGrid />
-      <Industries />
-      <Cases />
-      <AiBlock />
+      <ClientLogos />
+      <Services />
+      <WhyUs />
       <Process />
+      <References />
       <Testimonials />
     </SiteLayout>
   );

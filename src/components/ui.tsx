@@ -1,21 +1,15 @@
+import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import {
-  Compass, BrainCircuit, Globe, ShoppingCart, MousePointerClick, Cloud, Users, Database,
-  Workflow, ShieldCheck, TrendingUp, UsersRound, Zap, Factory, Landmark, ShoppingBag, HeartPulse, Truck,
-} from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
+import { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy } from "lucide-react";
 import type { IconName } from "../content";
 
-const icons = {
-  Compass, BrainCircuit, Globe, ShoppingCart, MousePointerClick, Cloud, Users, Database,
-  Workflow, ShieldCheck, TrendingUp, UsersRound, Zap, Factory, Landmark, ShoppingBag, HeartPulse, Truck,
-};
+const icons = { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart: BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy };
 
 export function Icon({ name, className = "w-6 h-6" }: { name: IconName; className?: string }) {
   const C = icons[name];
-  return <C className={className} strokeWidth={1.6} />;
+  return <C className={className} strokeWidth={1.7} />;
 }
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -23,19 +17,50 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 }
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return <div className={`text-sm font-semibold ${light ? "text-white/60" : "text-muted"}`}>{children}</div>;
+}
+
+/** Ručně kreslené oranžové podtržení slova. */
+export function Squiggle({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${light ? "text-white/60" : "text-muted"}`}>
-      <span className="w-1.5 h-1.5 rounded-full bg-ember" />
+    <span className={`relative inline-block ${className}`}>
       {children}
-    </div>
+      <svg viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute left-0 -bottom-[0.12em] w-full h-[0.22em]" aria-hidden>
+        <motion.path
+          d="M2 9 C 40 3, 70 12, 105 7 S 170 3, 198 8"
+          fill="none" stroke="#FF4D00" strokeWidth="4.5" strokeLinecap="round"
+          initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
+        />
+      </svg>
+    </span>
   );
+}
+
+/** Ručně psaná poznámka (font Caveat). */
+export function Note({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className={`font-hand text-2xl text-ember leading-none ${className}`}>{children}</span>;
+}
+
+/** Fotka s decentním zástupným blokem, dokud soubor neexistuje. */
+export function Photo({ src, alt, className = "", fallback }: { src?: string; alt: string; className?: string; fallback?: ReactNode }) {
+  const [failed, setFailed] = useState(!src);
+  if (failed && fallback) return <>{fallback}</>;
+  if (failed)
+    return (
+      <div className={`bg-sand flex flex-col items-center justify-center gap-2 text-muted text-sm ${className}`} role="img" aria-label={alt}>
+        <ImageIcon className="w-7 h-7 opacity-60" strokeWidth={1.5} />
+        <span className="opacity-70 px-4 text-center">{alt}</span>
+      </div>
+    );
+  return <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`object-cover ${className}`} />;
 }
 
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -47,15 +72,16 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
 
 export function ButtonLink({
   to, children, variant = "fire", className = "",
-}: { to: string; children: ReactNode; variant?: "fire" | "light" | "outline" | "outlineDark"; className?: string }) {
+}: { to: string; children: ReactNode; variant?: "fire" | "dark" | "light" | "outline" | "outlineDark"; className?: string }) {
   const styles = {
-    fire: "bg-ember text-white hover:bg-[#e64500] fire-glow",
+    fire: "bg-ember text-white hover:bg-[#e64500]",
+    dark: "bg-ink text-white hover:bg-ember",
     light: "bg-white text-ink hover:bg-ember hover:text-white",
-    outline: "border border-white/25 text-white hover:border-white hover:bg-white/5",
+    outline: "border border-white/30 text-white hover:bg-white hover:text-ink",
     outlineDark: "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white",
   }[variant];
   return (
-    <Link to={to} className={`group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-[15px] transition-all ${styles} ${className}`}>
+    <Link to={to} className={`group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-[15px] transition-colors ${styles} ${className}`}>
       {children}
       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
     </Link>
@@ -64,23 +90,24 @@ export function ButtonLink({
 
 export function TextLink({ to, children, light = false }: { to: string; children: ReactNode; light?: boolean }) {
   return (
-    <Link to={to} className={`group inline-flex items-center gap-1.5 font-semibold ${light ? "text-white" : "text-ink"} hover:text-ember transition-colors`}>
+    <Link to={to} className={`group inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 decoration-ember/40 hover:decoration-ember ${light ? "text-white" : "text-ink"}`}>
       {children}
       <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
   );
 }
 
+/** Úvod podstránky — tmavý, stejný „rámeček“ jako úvod hlavní stránky, jen nižší. */
 export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: ReactNode; text?: string; children?: ReactNode }) {
   return (
-    <section className="relative bg-ink text-white pt-40 pb-24 overflow-hidden">
+    <section className="relative overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 bg-grid pointer-events-none" />
-      <div className="absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full bg-ember/25 blur-[140px] pointer-events-none" />
-      <Container className="relative">
+      <div className="absolute -top-56 -right-40 w-[640px] h-[640px] rounded-full bg-ember/20 blur-[140px] pointer-events-none" />
+      <Container className="relative pt-36 sm:pt-44 pb-16 sm:pb-24">
         <Reveal>
           <Eyebrow light>{eyebrow}</Eyebrow>
-          <h1 className="mt-6 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[1.02] max-w-4xl">{title}</h1>
-          {text && <p className="mt-8 text-lg sm:text-xl text-white/65 max-w-2xl leading-relaxed">{text}</p>}
+          <h1 className="mt-4 t-h1 max-w-4xl">{title}</h1>
+          {text && <p className="mt-6 t-lead text-white/70 max-w-2xl">{text}</p>}
           {children}
         </Reveal>
       </Container>
