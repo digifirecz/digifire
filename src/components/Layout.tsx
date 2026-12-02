@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
@@ -16,18 +16,31 @@ const NAV: { key: PageKey; label: "services" | "portfolio" | "contact" }[] = [
   { key: "contact", label: "contact" },
 ];
 
-/** Přepínač jazyků: odkaz na stejnou stránku v druhém jazyce. */
+/** Přepínač jazyků: odkaz na stejnou stránku v druhém jazyce.
+ *  Po kliknutí nejdřív plynule přejede podklad na zvolený jazyk, pak se přepne obsah (bez načítání stránky). */
 function LangSwitch({ onDark }: { onDark: boolean }) {
   const { locale, t } = useI18n();
   const pathname = usePathname();
-  const base = "px-2.5 py-1 rounded-full text-xs font-semibold transition-colors";
-  const active = onDark ? "bg-white text-ink" : "bg-ink text-white";
+  const router = useRouter();
+  const [shown, setShown] = useState(locale);
+  useEffect(() => setShown(locale), [locale]);
+  const go = (l: typeof locale) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (l === shown) return;
+    setShown(l);
+    setTimeout(() => router.push(translatePath(pathname, l), { scroll: false }), 280);
+  };
+  const ease = "duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
   const idle = onDark ? "text-white/60 hover:text-white" : "text-ink/50 hover:text-ink";
   return (
-    <div className={`flex items-center rounded-full border p-0.5 ${onDark ? "border-white/20" : "border-ink/15"}`} role="group" aria-label={t.nav.language}>
-      {(["cs", "en"] as const).map((l) => l === locale
-        ? <span key={l} className={`${base} ${active}`} aria-current="true">{l === "cs" ? "CZ" : "EN"}</span>
-        : <Link key={l} href={translatePath(pathname, l)} hrefLang={l} lang={l} scroll={false} className={`${base} ${idle}`}>{l === "cs" ? "CZ" : "EN"}</Link>)}
+    <div className={`relative grid grid-cols-2 rounded-full border p-0.5 ${onDark ? "border-white/20" : "border-ink/15"}`} role="group" aria-label={t.nav.language}>
+      <span aria-hidden className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full transition-[translate,background-color] ${ease} ${onDark ? "bg-white" : "bg-ink"} ${shown === "en" ? "translate-x-full" : ""}`} />
+      {(["cs", "en"] as const).map((l) => (
+        <Link key={l} href={translatePath(pathname, l)} hrefLang={l} lang={l} scroll={false} onClick={go(l)} aria-current={l === locale ? "true" : undefined}
+          className={`relative px-2.5 py-1 text-center rounded-full text-xs font-semibold transition-colors ${ease} ${shown === l ? (onDark ? "text-ink" : "text-white") : idle}`}>
+          {l === "cs" ? "CZ" : "EN"}
+        </Link>
+      ))}
     </div>
   );
 }
