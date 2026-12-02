@@ -12,7 +12,8 @@ export function SmoothScroll() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   useEffect(() => {
-    if (reduced()) return;
+    // Plynulé scrollování jen s myší; na dotykových zařízeních nechává nativní (rychlejší) scroll.
+    if (reduced() || !finePointer()) return;
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     lenisRef.current = lenis;
     let id = 0;

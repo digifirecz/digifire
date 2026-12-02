@@ -30,8 +30,8 @@ function Hero() {
     <section className="relative overflow-hidden bg-ink text-white">
       {/* Pozadí: jemná mřížka + oranžová záře */}
       <div className="absolute inset-0 bg-grid pointer-events-none" />
-      <div className="absolute -top-48 -right-40 w-[760px] h-[760px] rounded-full bg-ember/25 blur-[150px] pointer-events-none" />
-      <div className="absolute -bottom-56 -left-40 w-[520px] h-[520px] rounded-full bg-ember/10 blur-[140px] pointer-events-none" />
+      <div className="absolute -top-48 -right-40 w-[760px] h-[760px] glow [--a:.25] pointer-events-none" />
+      <div className="absolute -bottom-56 -left-40 w-[520px] h-[520px] glow [--a:.10] pointer-events-none" />
 
       <Container className="relative pt-40 sm:pt-48 pb-24 sm:pb-32">
         <div className="relative">
@@ -117,7 +117,7 @@ function ToolsMarquee() {
   return (
     <div className="mt-14 pt-10 border-t border-ink/10">
       <div className="text-sm font-semibold">{t.home.workWith}</div>
-      <div className="mt-6 space-y-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <div className="mt-6 space-y-3 overflow-hidden md:[mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         {rows.map((row, r) => (
           <div key={r} className="group/row flex w-max">
             {[0, 1].map((copy) => (

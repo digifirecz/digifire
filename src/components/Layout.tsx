@@ -67,7 +67,7 @@ function Nav() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "bg-paper/90 backdrop-blur-md border-b border-ink/10" : ""}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "bg-paper md:bg-paper/90 md:backdrop-blur-md border-b border-ink/10" : ""}`}>
         <Container className="relative flex items-center justify-between h-[72px]">
           <Link href={path("home")} aria-label={t.nav.home}><Logo dark={!onDark} /></Link>
           <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
@@ -109,7 +109,7 @@ export function CtaPaths() {
   return (
     <section className="relative overflow-hidden bg-ink text-white pt-20 sm:pt-28 pb-16 sm:pb-20">
       <div className="absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"><div className="absolute inset-0 bg-grid" /></div>
-      <div className="absolute -top-40 -right-40 w-[700px] h-[600px] rounded-full bg-ember/20 blur-[150px] pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-[700px] h-[600px] glow [--a:.20] pointer-events-none" />
       <Container className="relative">
         <Reveal className="max-w-3xl">
           <Eyebrow light>{t.cta.pathsEyebrow}</Eyebrow>

@@ -111,7 +111,7 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
   return (
     <section className="relative overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 bg-grid pointer-events-none" />
-      <div className="absolute -top-56 -right-40 w-[640px] h-[640px] rounded-full bg-ember/20 blur-[140px] pointer-events-none" />
+      <div className="absolute -top-56 -right-40 w-[640px] h-[640px] glow [--a:.20] pointer-events-none" />
       <Container className="relative pt-36 sm:pt-44 pb-16 sm:pb-24">
         {/* CSS animace: text je vidět hned po načtení HTML, nečeká na JavaScript */}
         <div className="hero-in">
