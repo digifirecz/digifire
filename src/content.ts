@@ -23,8 +23,8 @@ export const company = {
   name: "digifire",
   legal: "digifire", // TODO: obchodní jméno / IČO
   tagline: "Zapalujeme digitální projekty",
-  email: "hello@digifire.cz", // TODO
-  phone: "+420 777 000 000", // TODO
+  email: "info@digifire.cz",
+  phone: "+420 731 373 763",
   city: "Brno",
   address: "Brno", // TODO: doplňte ulici, např. "Ulice 123, 602 00 Brno"
   area: "Online po celé ČR",
