@@ -3,7 +3,7 @@ import { RootDocument, rootMetadata } from "@/components/RootDocument";
 export { viewport } from "@/components/RootDocument";
 export const metadata = rootMetadata("cs");
 
-/** Česká verze webu (a administrace): <html lang="cs">. */
-export default function CsRootLayout({ children }: { children: React.ReactNode }) {
+/** Administrace (Hub) a přihlášení: samostatná kostra, česky. */
+export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return <RootDocument locale="cs">{children}</RootDocument>;
 }

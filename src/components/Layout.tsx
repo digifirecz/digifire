@@ -27,7 +27,7 @@ function LangSwitch({ onDark }: { onDark: boolean }) {
     <div className={`flex items-center rounded-full border p-0.5 ${onDark ? "border-white/20" : "border-ink/15"}`} role="group" aria-label={t.nav.language}>
       {(["cs", "en"] as const).map((l) => l === locale
         ? <span key={l} className={`${base} ${active}`} aria-current="true">{l === "cs" ? "CZ" : "EN"}</span>
-        : <a key={l} href={translatePath(pathname, l)} hrefLang={l} lang={l} className={`${base} ${idle}`}>{l === "cs" ? "CZ" : "EN"}</a>)}
+        : <Link key={l} href={translatePath(pathname, l)} hrefLang={l} lang={l} scroll={false} className={`${base} ${idle}`}>{l === "cs" ? "CZ" : "EN"}</Link>)}
     </div>
   );
 }

@@ -10,10 +10,36 @@ const nextConfig: NextConfig = {
     return [
       { source: "/o-nas", destination: "/", permanent: true },
       { source: "/reference", destination: "/portfolio", permanent: true },
+      // Interní adresy (/cs/…, /en/sluzby…) nemají být vidět → přesměrovat na veřejné (žádný duplicitní obsah).
+      { source: "/cs", destination: "/", permanent: true },
+      { source: "/cs/:path*", destination: "/:path*", permanent: true },
+      { source: "/en/sluzby", destination: "/en/services", permanent: true },
+      { source: "/en/sluzby/:slug", destination: "/en/services/:slug", permanent: true },
+      { source: "/en/kontakt", destination: "/en/contact", permanent: true },
+      { source: "/en/ochrana-osobnich-udaju", destination: "/en/privacy", permanent: true },
     ];
   },
+  // Veřejné adresy → interní stránky src/app/[lang]/… (čeština bez předpony, angličtina pod /en s anglickými adresami).
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/cs" },
+        { source: "/sluzby", destination: "/cs/sluzby" },
+        { source: "/sluzby/:slug", destination: "/cs/sluzby/:slug" },
+        { source: "/portfolio", destination: "/cs/portfolio" },
+        { source: "/kontakt", destination: "/cs/kontakt" },
+        { source: "/ochrana-osobnich-udaju", destination: "/cs/ochrana-osobnich-udaju" },
+        { source: "/en/services", destination: "/en/sluzby" },
+        { source: "/en/services/:slug", destination: "/en/sluzby/:slug" },
+        { source: "/en/contact", destination: "/en/kontakt" },
+        { source: "/en/privacy", destination: "/en/ochrana-osobnich-udaju" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   poweredByHeader: false,
-  // Web má dvě kořenové šablony (cs a en) → společná stránka 404 pro neexistující adresy.
+  // Web má kořenové šablony pro web a pro administraci → společná stránka 404 pro neexistující adresy.
   experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2678400 },
 };
