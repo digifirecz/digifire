@@ -30,7 +30,7 @@ export const company = {
   area: "Online po celé ČR",
   // Prázdný odkaz = ikona se na webu nezobrazí (dokud profil nevznikne).
   social: {
-    facebook: "",
+    facebook: "https://www.facebook.com/profile.php?id=61596998707812",
     instagram: "https://www.instagram.com/digifirecz/",
     linkedin: "",
   },
