@@ -75,7 +75,10 @@ function jsonLd(locale: Locale) {
 
 // Spustí se hned při načtení HTML (ještě před stažením JavaScriptu aplikace):
 // prvky .reveal se ukážou, jakmile se dostanou do zorného pole.
-const revealScript = `(function(){var d=document.documentElement;d.classList.add('js');
+// Na dotykových zařízeních se nepoužívá: telefon je první vteřiny zaneprázdněný načítáním a obsah by zůstal skrytý.
+const revealScript = `(function(){var d=document.documentElement;
+if(matchMedia('(pointer: coarse)').matches||innerWidth<768)return;
+d.classList.add('js');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('js');return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
 var t=0;function scan(){t=0;document.querySelectorAll('.reveal:not(.is-in):not([data-ro])').forEach(function(el){el.setAttribute('data-ro','');io.observe(el)})}
