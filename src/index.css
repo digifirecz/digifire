@@ -103,18 +103,12 @@
   100% { transform: scale(1.1); }
 }
 
-/* ilustrace kroků: akcenty se jemně vznášejí, kolečko se pomalu otáčí */
-@keyframes step-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-.step-float { animation: step-float 4s ease-in-out infinite; }
-@keyframes step-spin { to { transform: rotate(360deg); } }
-.step-float-spin { animation: step-spin 12s linear infinite; }
-
 /* jen posun (bez průhlednosti) → obsah je vidět od prvního vykreslení */
 @keyframes hero-rise { from { transform: translateY(12px); } to { transform: none; } }
 .hero-in, .hero-rise { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-full, .split-word, .hero-in, .hero-rise, .step-float, .step-float-spin { animation: none; }
+  .animate-marquee, .animate-marquee-full, .split-word, .hero-in, .hero-rise { animation: none; }
 }
 
 .serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }

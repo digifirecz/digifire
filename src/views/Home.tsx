@@ -1,6 +1,5 @@
 "use client";
 import { ToolIcon } from "../components/ToolIcon";
-import { StepArt } from "../components/StepArt";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -151,8 +150,8 @@ function Process() {
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
           {process.map((p, i) => (
             <Reveal key={p.step} delay={i * 0.06} className="group/step">
-              <div className="mb-8 aspect-[4/3] rounded-3xl bg-paper p-5 transition-colors duration-500 group-hover/step:bg-[#FBF1E9]">
-                <StepArt index={i} title={p.title} />
+              <div className="mb-8 aspect-[4/3] rounded-3xl overflow-hidden bg-sand">
+                <Photo src={p.image} alt={p.title} className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/step:scale-[1.04]" />
               </div>
               <div className="relative pt-8 border-t border-ink/15">
                 <span className="absolute -top-[7px] left-0 w-3.5 h-3.5 rounded-full bg-ember" />

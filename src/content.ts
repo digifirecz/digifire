@@ -46,11 +46,11 @@ export const images = {
 export const services: Service[] = [
   {
     slug: "weby-a-e-shopy",
+    image: "/img/sluzby/weby-a-e-shopy.jpg",
     icon: "Globe",
     title: "Weby a e-shopy",
     short: "Weby, e-shopy i B2B obchody na míru, které přivádějí zákazníky.",
     intro: "Navrhneme, postavíme a spustíme web nebo e-shop, který se snadno ovládá, rychle načítá a snadno ho upravíte i sami.",
-    // image: images.web, // ← odkomentujte po nahrání fotky do public/img
     deliverables: [
       { title: "UX a návrh na míru", text: "Zjistíme, co vaši zákazníci potřebují, a navrhneme intuitivní web bez šablony z katalogu." },
       { title: "Vývoj a spuštění", text: "Rychlý a bezpečný web, který funguje na mobilu a dobře se umisťuje v Googlu." },
@@ -62,6 +62,7 @@ export const services: Service[] = [
   },
   {
     slug: "aplikace",
+    image: "/img/sluzby/aplikace.jpg",
     icon: "Smartphone",
     title: "Aplikace a systémy na míru",
     short: "Webové a mobilní aplikace, MVP pro startupy i interní systémy pro firmy.",
@@ -77,6 +78,7 @@ export const services: Service[] = [
   },
   {
     slug: "integrace-a-ai",
+    image: "/img/sluzby/integrace-a-ai.jpg",
     icon: "Workflow",
     title: "API integrace a AI automatizace",
     short: "Propojíme vaše systémy přes API a rutinní práci předáme automatizaci a AI.",
@@ -92,11 +94,11 @@ export const services: Service[] = [
   },
   {
     slug: "socialni-site",
+    image: "/img/sluzby/socialni-site.jpg",
     icon: "Megaphone",
     title: "Sociální sítě",
     short: "Obsah a správa Instagramu, Facebooku, TikToku i LinkedInu.",
     intro: "Plán, tvorba i správa obsahu. Vy schvalujete, my se staráme o zbytek.",
-    // image: images.social, // ← odkomentujte po nahrání fotky do public/img
     deliverables: [
       { title: "Strategie a plán obsahu", text: "Komu, o čem a jak často. Měsíční plán, který dává smysl a dá se dodržet." },
       { title: "Tvorba příspěvků", text: "Grafika, fotky, krátká videa a reels. Texty, které zní jako vy." },
@@ -108,6 +110,7 @@ export const services: Service[] = [
   },
   {
     slug: "online-marketing",
+    image: "/img/sluzby/online-marketing.jpg",
     icon: "Target",
     title: "Online marketing",
     short: "Reklama, SEO a e-mail marketing, které přivádějí zákazníky.",
@@ -123,11 +126,11 @@ export const services: Service[] = [
   },
   {
     slug: "design-a-branding",
+    image: "/img/sluzby/design-a-branding.jpg",
     icon: "PenTool",
     title: "Design a branding",
     short: "Logo, vizuální identita a podklady, které drží pohromadě.",
     intro: "Logo s příběhem a vizuální styl, který funguje všude: na webu, sítích, v prezentaci i na vizitce.",
-    // image: images.merch, // ← odkomentujte po nahrání fotky do public/img
     deliverables: [
       { title: "Logo a příběh značky", text: "Ne jen obrázek. Logo, které něco znamená a dá se nakreslit i tužkou." },
       { title: "Vizuální styl", text: "Barvy, písma, fotky a ikonky, které spolu drží." },
@@ -139,6 +142,7 @@ export const services: Service[] = [
   },
   {
     slug: "reporty-a-data",
+    image: "/img/sluzby/reporty-a-data.jpg",
     icon: "BarChart",
     title: "Reporty a data",
     short: "Dashboardy a reporty, které ukážou, co funguje.",
@@ -154,6 +158,7 @@ export const services: Service[] = [
   },
   {
     slug: "sprava-a-podpora",
+    image: "/img/sluzby/sprava-a-podpora.jpg",
     icon: "LifeBuoy",
     title: "Správa a podpora",
     short: "Hosting, aktualizace, bezpečnost a rozvoj. Postaráme se, aby vše běželo.",
@@ -195,10 +200,10 @@ export const story = [
 ];
 
 export const process = [
-  { step: "01", title: "Úvodní hovor", text: "Probereme cíle a představy. Zdarma a nezávazně." },
-  { step: "02", title: "Návrh na míru", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
-  { step: "03", title: "Realizace", text: "Průběžně ukazujeme výsledky. Poslední slovo máte vy." },
-  { step: "04", title: "Spuštění a péče", text: "Spustíme a dál se staráme o výsledky." },
+  { step: "01", image: "/img/kroky/krok-1.jpg", title: "Úvodní hovor", text: "Probereme cíle a představy. Zdarma a nezávazně." },
+  { step: "02", image: "/img/kroky/krok-2.jpg", title: "Návrh na míru", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
+  { step: "03", image: "/img/kroky/krok-3.jpg", title: "Realizace", text: "Průběžně ukazujeme výsledky. Poslední slovo máte vy." },
+  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Spuštění a péče", text: "Spustíme a dál se staráme o výsledky." },
 ];
 
 export const values: { icon: IconName; title: string; text: string }[] = [
