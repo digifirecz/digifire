@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+"use client";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Icon, Photo } from "./ui";
 import type { Service } from "../content";
@@ -6,7 +7,7 @@ import type { Service } from "../content";
 /** Karta služby: fotka (nebo ikona), název, popis. S `details` navíc výčet, co služba obsahuje. */
 export function ServiceCard({ s, details = false }: { s: Service; details?: boolean }) {
   return (
-    <Link to={`/sluzby/${s.slug}`} className="group flex flex-col h-full rounded-3xl bg-paper overflow-hidden hover:bg-ink hover:text-white transition-colors duration-300">
+    <Link href={`/sluzby/${s.slug}`} className="group flex flex-col h-full rounded-3xl bg-paper overflow-hidden hover:bg-ink hover:text-white transition-colors duration-300">
       <div className="relative overflow-hidden aspect-[16/10]">
         <Photo
           src={s.image} alt={s.title}

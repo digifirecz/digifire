@@ -1,5 +1,7 @@
+"use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
@@ -29,7 +31,7 @@ function Nav() {
   const { company } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -46,12 +48,12 @@ function Nav() {
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "bg-paper/90 backdrop-blur-md border-b border-ink/10" : ""}`}>
         <Container className="relative flex items-center justify-between h-[72px]">
-          <Link to="/" aria-label="digifire — domů"><Logo dark={!onDark} /></Link>
+          <Link href="/" aria-label="digifire — domů"><Logo dark={!onDark} /></Link>
           <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             {navItems.map((i) => (
-              <NavLink key={i.to} to={i.to} className={({ isActive }) => `text-[15px] font-medium transition-colors ${onDark ? (isActive ? "text-white" : "text-white/70 hover:text-white") : (isActive ? "text-ink" : "text-ink/60 hover:text-ink")}`}>
+              <Link key={i.to} href={i.to} aria-current={pathname.startsWith(i.to) ? "page" : undefined} className={`text-[15px] font-medium transition-colors ${onDark ? (pathname.startsWith(i.to) ? "text-white" : "text-white/70 hover:text-white") : (pathname.startsWith(i.to) ? "text-ink" : "text-ink/60 hover:text-ink")}`}>
                 {i.label}
-              </NavLink>
+              </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
@@ -69,7 +71,7 @@ function Nav() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 bg-paper pt-28 px-6 flex flex-col">
             {navItems.map((i, idx) => (
               <motion.div key={i.to} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + idx * 0.05 }}>
-                <Link to={i.to} className="block py-4 border-b border-ink/10 t-h2">{i.label}</Link>
+                <Link href={i.to} className="block py-4 border-b border-ink/10 t-h2">{i.label}</Link>
               </motion.div>
             ))}
             <div className="mt-auto pb-10 text-muted text-sm">{company.email} · {company.city}</div>
@@ -100,7 +102,7 @@ export function CtaPaths() {
                   <span className={`self-start rounded-full px-3.5 py-1 text-sm font-semibold ${fire ? "bg-ember/10 text-ember" : "bg-ink/5"}`}>{p.tag}</span>
                   <h3 className="mt-7 t-h3 sm:text-4xl">{p.title}</h3>
                   <p className="mt-3 t-lead flex-1 text-muted">{p.text}</p>
-                  <Link to={`/kontakt?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
+                  <Link href={`/kontakt?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
                     {p.cta} <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -110,7 +112,7 @@ export function CtaPaths() {
         </div>
         <p className="mt-10 text-center text-white/60">
           Nevíte, kam se zařadit?{" "}
-          <Link to="/kontakt" className="group inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-ember hover:text-ember">
+          <Link href="/kontakt" className="group inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-ember hover:text-ember">
             Napište nám pár vět <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </p>
@@ -126,7 +128,7 @@ export function CtaBand() {
       <Container>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-white/10">
           <h2 className="t-h2">Máte projekt? <span className="text-ember">Pojďme to probrat.</span></h2>
-          <Link to="/kontakt" className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-white hover:text-ink transition-colors">
+          <Link href="/kontakt" className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-white hover:text-ink transition-colors">
             Zapálit projekt <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
@@ -168,7 +170,7 @@ function Footer({ flush }: { flush: boolean }) {
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/40">
           <span>© {new Date().getFullYear()} {company.legal}</span>
-          <Link to="/ochrana-osobnich-udaju" className="hover:text-white transition-colors">Ochrana osobních údajů</Link>
+          <Link href="/ochrana-osobnich-udaju" className="hover:text-white transition-colors">Ochrana osobních údajů</Link>
         </div>
       </Container>
     </footer>
@@ -176,12 +178,12 @@ function Footer({ flush }: { flush: boolean }) {
 }
 
 export function SiteLayout({ children, cta = "short" }: { children: ReactNode; cta?: "full" | "short" | false }) {
-  const { hash } = useLocation();
   useEffect(() => {
+    const { hash } = window.location;
     if (!hash) return;
     const el = document.querySelector(hash);
     if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 50);
-  }, [hash]);
+  }, []);
   return (
     <div className="min-h-screen flex flex-col">
       <SmoothScroll />

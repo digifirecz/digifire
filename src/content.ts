@@ -50,7 +50,7 @@ export const services: Service[] = [
     title: "Weby a e-shopy",
     short: "Weby, e-shopy i B2B obchody na míru, které přivádějí zákazníky.",
     intro: "Navrhneme, postavíme a spustíme web nebo e-shop, který se snadno ovládá, rychle načítá a snadno ho upravíte i sami.",
-    image: images.web,
+    // image: images.web, // ← odkomentujte po nahrání fotky do public/img
     deliverables: [
       { title: "UX a návrh na míru", text: "Zjistíme, co vaši zákazníci potřebují, a navrhneme intuitivní web bez šablony z katalogu." },
       { title: "Vývoj a spuštění", text: "Rychlý a bezpečný web, který funguje na mobilu a dobře se umisťuje v Googlu." },
@@ -96,7 +96,7 @@ export const services: Service[] = [
     title: "Sociální sítě",
     short: "Obsah a správa Instagramu, Facebooku, TikToku i LinkedInu.",
     intro: "Plán, tvorba i správa obsahu. Vy schvalujete, my se staráme o zbytek.",
-    image: images.social,
+    // image: images.social, // ← odkomentujte po nahrání fotky do public/img
     deliverables: [
       { title: "Strategie a plán obsahu", text: "Komu, o čem a jak často. Měsíční plán, který dává smysl a dá se dodržet." },
       { title: "Tvorba příspěvků", text: "Grafika, fotky, krátká videa a reels. Texty, které zní jako vy." },
@@ -127,7 +127,7 @@ export const services: Service[] = [
     title: "Design a branding",
     short: "Logo, vizuální identita a podklady, které drží pohromadě.",
     intro: "Logo s příběhem a vizuální styl, který funguje všude: na webu, sítích, v prezentaci i na vizitce.",
-    image: images.merch,
+    // image: images.merch, // ← odkomentujte po nahrání fotky do public/img
     deliverables: [
       { title: "Logo a příběh značky", text: "Ne jen obrázek. Logo, které něco znamená a dá se nakreslit i tužkou." },
       { title: "Vizuální styl", text: "Barvy, písma, fotky a ikonky, které spolu drží." },

@@ -1,0 +1,60 @@
+import "server-only";
+import * as content from "../content";
+import type { Reference } from "../content";
+import type { SiteData, Testimonial, ClientLogo, FaqItem } from "./site";
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+/** Jak často se obsah z adminu propíše na web (v sekundách). */
+const REVALIDATE = 60;
+
+async function rest<T>(path: string): Promise<T | null> {
+  if (!url || !key) return null;
+  try {
+    const r = await fetch(`${url}/rest/v1/${path}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      next: { revalidate: REVALIDATE, tags: ["site"] },
+    });
+    return r.ok ? ((await r.json()) as T) : null;
+  } catch {
+    return null; // databáze nedostupná → web běží s výchozím obsahem
+  }
+}
+
+const list = async <T,>(table: string) => {
+  const rows = await rest<T[]>(`${table}?select=*&order=position.asc`);
+  return rows && rows.length > 0 ? rows : null;
+};
+
+/** Načte obsah webu z databáze (na serveru, s mezipamětí). Co chybí, doplní z content.ts. */
+export async function getSiteData(): Promise<SiteData> {
+  const [references, testimonials, clients, faq, settings] = await Promise.all([
+    list<Reference>("portfolio"),
+    list<Testimonial>("testimonials"),
+    list<ClientLogo>("client_logos"),
+    list<FaqItem>("faq"),
+    rest<{ data: Record<string, string> }[]>("site_settings?select=data&key=eq.contact"),
+  ]);
+  const c = settings?.[0]?.data ?? {};
+  const pick = (v?: string) => (v && v.trim() ? v.trim() : undefined);
+  return {
+    company: {
+      ...content.company,
+      email: pick(c.email) ?? content.company.email,
+      phone: pick(c.phone) ?? content.company.phone,
+      legal: pick(c.legal) ?? content.company.legal,
+      address: pick(c.address) ?? content.company.address,
+      area: pick(c.area) ?? content.company.area,
+      social: {
+        facebook: pick(c.facebook) ?? content.company.social.facebook,
+        instagram: pick(c.instagram) ?? content.company.social.instagram,
+        linkedin: pick(c.linkedin) ?? content.company.social.linkedin,
+      },
+    },
+    references: (references ?? content.references).map((r) => ({ ...r, did: Array.isArray(r.did) ? r.did : [] })),
+    testimonials: testimonials ?? content.testimonials,
+    clients: clients ?? content.clients,
+    faq: faq ?? content.faq,
+  };
+}

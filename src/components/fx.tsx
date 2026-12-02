@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+"use client";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { motion, useInView, useMotionValue, useSpring, animate } from "motion/react";
 
@@ -8,7 +9,7 @@ const finePointer = () => typeof window !== "undefined" && window.matchMedia("(p
 
 /** Plynulé scrollování (Lenis). */
 export function SmoothScroll() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   useEffect(() => {
     if (reduced()) return;
@@ -96,25 +97,20 @@ export function Magnetic({ children, strength = 0.35, className = "" }: { childr
   );
 }
 
-/** Odhalení textu slovo po slově (maska zdola). */
+/** Odhalení textu slovo po slově (maska zdola). Čisté CSS → text je v HTML a animuje se i bez JavaScriptu. */
 export function SplitReveal({ text, className = "", delay = 0, wordClass }: { text: string; className?: string; delay?: number; wordClass?: (w: string, i: number) => string }) {
   const words = text.split(" ");
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span className={className}>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]" aria-hidden>
-          <motion.span
-            className={`inline-block ${wordClass ? wordClass(w, i) : ""}`}
-            initial={{ y: "110%" }}
-            animate={inView ? { y: "0%" } : { y: "110%" }}
-            transition={{ duration: 0.9, delay: delay + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {w}
-          </motion.span>
-          {i < words.length - 1 && " "}
-        </span>
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+            <span className={`split-word inline-block ${wordClass ? wordClass(w, i) : ""}`} style={{ animationDelay: `${delay + i * 0.06}s` }}>
+              {w}
+            </span>
+          </span>
+          {i < words.length - 1 && " "}
+        </Fragment>
       ))}
     </span>
   );

@@ -1,3 +1,4 @@
+"use client";
 import { SiteLayout } from "../components/Layout";
 import { Container, Eyebrow, Reveal, PageHero, ButtonLink, Squiggle, Note } from "../components/ui";
 import { Jiskra } from "../components/Jiskra";

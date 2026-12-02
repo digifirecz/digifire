@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+"use client";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { ServiceCard } from "../components/ServiceCard";
@@ -24,10 +25,8 @@ export function ServicesPage() {
   );
 }
 
-export function ServiceDetailPage() {
-  const { slug } = useParams();
-  const idx = services.findIndex((s) => s.slug === slug);
-  if (idx < 0) return <Navigate to="/sluzby" replace />;
+export function ServiceDetailPage({ slug }: { slug: string }) {
+  const idx = Math.max(0, services.findIndex((s) => s.slug === slug));
   const s = services[idx];
   // ostatní služby v pořadí od té následující
   const others = [...services.slice(idx + 1), ...services.slice(0, idx)];
@@ -51,6 +50,7 @@ export function ServiceDetailPage() {
           </Reveal>
           <div>
             <Reveal><p className="t-statement">{s.intro}</p></Reveal>
+            <h2 className="sr-only">Co pro vás uděláme</h2>
             <div className="mt-12 space-y-8">
               {s.deliverables.map((d, i) => (
                 <Reveal key={d.title} delay={i * 0.05} className="grid grid-cols-[48px_1fr] gap-4 pt-6 border-t border-ink/10">
@@ -92,7 +92,7 @@ export function ServiceDetailPage() {
           <h2 className="t-h3">Další služby</h2>
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {others.map((o) => (
-              <Link key={o.slug} to={`/sluzby/${o.slug}`} className="group flex lg:flex-col gap-4 lg:gap-0 rounded-2xl bg-white border border-ink/10 p-5 hover:border-ink/30 transition-colors">
+              <Link key={o.slug} href={`/sluzby/${o.slug}`} className="group flex lg:flex-col gap-4 lg:gap-0 rounded-2xl bg-white border border-ink/10 p-5 hover:border-ink/30 transition-colors">
                 <span className="w-10 h-10 shrink-0 rounded-xl bg-ember/10 text-ember flex items-center justify-center"><Icon name={o.icon} className="w-5 h-5" /></span>
                 <span className="flex flex-col lg:mt-4">
                   <span className="font-display font-bold leading-tight">{o.title}</span>

@@ -1,9 +1,13 @@
 @import "tailwindcss";
 
+/* Fonty dodává next/font (src/app/layout.tsx) jako CSS proměnné */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+}
+
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, sans-serif;
-  --font-hand: "Caveat", cursive;
 
   --color-ember: #FF4D00;
   --color-amber: #FF9A1F;
@@ -88,8 +92,15 @@
 @keyframes marquee-full { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .animate-marquee-full { animation: marquee-full 45s linear infinite; }
 
+/* Úvodní animace čistě v CSS: běží hned po načtení HTML, bez čekání na JavaScript */
+@keyframes split-up { from { transform: translateY(110%); } to { transform: translateY(0); } }
+.split-word { animation: split-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* jen posun (bez průhlednosti) → obsah je vidět od prvního vykreslení */
+@keyframes hero-rise { from { transform: translateY(12px); } to { transform: none; } }
+.hero-in, .hero-rise { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-full { animation: none; }
+  .animate-marquee, .animate-marquee-full, .split-word, .hero-in, .hero-rise { animation: none; }
 }
 
 .serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }

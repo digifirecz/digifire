@@ -1,11 +1,14 @@
-import { services } from "./content.ts";
+import type { Metadata } from "next";
+import { services } from "./content";
 
 export const SITE = "https://www.digifire.cz";
 const BRAND = "digifire";
 
-export interface PageMeta { title: string; description: string; noindex?: boolean }
+const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "digifire — Zapalujeme digitální projekty" };
 
-/** Titulky a popisy pro Google a sdílení. Používá je web (useSeo) i build (statické HTML pro roboty). */
+export interface PageMeta { title: string; description: string }
+
+/** Titulky a popisy stránek pro Google a sdílení na sítích. */
 export const pages: Record<string, PageMeta> = {
   "/": {
     title: `${BRAND} — Zapalujeme digitální projekty`,
@@ -33,4 +36,15 @@ export const pages: Record<string, PageMeta> = {
   }])),
 };
 
-export const notFound: PageMeta = { title: `Stránka nenalezena | ${BRAND}`, description: pages["/"].description, noindex: true };
+/** Metadata stránky pro Next.js: titulek, popis, kanonická adresa a náhled pro sdílení. */
+export function pageMetadata(path: string): Metadata {
+  const m = pages[path];
+  return {
+    title: { absolute: m.title },
+    description: m.description,
+    alternates: { canonical: path },
+    // Celý blok openGraph se u stránky přepisuje → opakujeme i společné hodnoty a obrázek.
+    openGraph: { type: "website", siteName: "digifire", locale: "cs_CZ", title: m.title, description: m.description, url: path, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: [OG_IMAGE.url] },
+  };
+}

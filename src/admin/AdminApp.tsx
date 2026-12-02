@@ -58,7 +58,7 @@ export function LoginPage({ session }: { session: Session | null }) {
             {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
           </form>
         )}
-        <Link to="/" className="mt-6 inline-block text-sm text-muted hover:text-ink">← Zpět na web</Link>
+        <a href="/" className="mt-6 inline-block text-sm text-muted hover:text-ink">← Zpět na web</a>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
+"use client";
 import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
 import { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy } from "lucide-react";
 import type { IconName } from "../content";
@@ -81,7 +82,7 @@ export function ButtonLink({
     outlineDark: "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white",
   }[variant];
   return (
-    <Link to={to} className={`group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-[15px] transition-colors ${styles} ${className}`}>
+    <Link href={to} className={`group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-[15px] transition-colors ${styles} ${className}`}>
       {children}
       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
     </Link>
@@ -90,7 +91,7 @@ export function ButtonLink({
 
 export function TextLink({ to, children, light = false }: { to: string; children: ReactNode; light?: boolean }) {
   return (
-    <Link to={to} className={`group inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 decoration-ember/40 hover:decoration-ember ${light ? "text-white" : "text-ink"}`}>
+    <Link href={to} className={`group inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 decoration-ember/40 hover:decoration-ember ${light ? "text-white" : "text-ink"}`}>
       {children}
       <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
@@ -104,12 +105,13 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
       <div className="absolute inset-0 bg-grid pointer-events-none" />
       <div className="absolute -top-56 -right-40 w-[640px] h-[640px] rounded-full bg-ember/20 blur-[140px] pointer-events-none" />
       <Container className="relative pt-36 sm:pt-44 pb-16 sm:pb-24">
-        <Reveal>
+        {/* CSS animace: text je vidět hned po načtení HTML, nečeká na JavaScript */}
+        <div className="hero-in">
           <Eyebrow light>{eyebrow}</Eyebrow>
           <h1 className="mt-4 t-h1 max-w-4xl">{title}</h1>
           {text && <p className="mt-6 t-lead text-white/70 max-w-2xl">{text}</p>}
           {children}
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

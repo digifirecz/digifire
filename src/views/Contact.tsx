@@ -1,5 +1,6 @@
-import { useState, type FormEvent, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+"use client";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
 import { Mail, Phone, MapPin, Loader2, ArrowRight, Check } from "lucide-react";
 import { supabase } from "../lib/supabase";
@@ -39,9 +40,13 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 export default function ContactPage() {
   const { company } = useSite();
-  const [params] = useSearchParams();
-  const initialPath = params.get("typ") === "posilit" ? paths[1].tag : params.get("typ") === "start" ? paths[0].tag : "";
-  const [stage, setStage] = useState(initialPath);
+  const [stage, setStage] = useState("");
+  // Předvyplnění z odkazu /kontakt?typ=start|posilit (stránka zůstává statická)
+  useEffect(() => {
+    const typ = new URLSearchParams(window.location.search).get("typ");
+    if (typ === "posilit") setStage(paths[1].tag);
+    else if (typ === "start") setStage(paths[0].tag);
+  }, []);
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", budget: "", message: "" });
   const [topics, setTopics] = useState<string[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -116,7 +121,7 @@ export default function ContactPage() {
                 <Jiskra mood="fire" className="w-28 mx-auto" />
                 <h2 className="mt-6 t-h3">Zapáleno!</h2>
                 <p className="mt-3 text-muted max-w-sm mx-auto">Díky za zprávu. Ozveme se do 24 hodin na <b className="text-ink">{form.email}</b>.</p>
-                <Link to="/" className="mt-8 inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-ember/50 hover:decoration-ember">Zpět na úvod</Link>
+                <Link href="/" className="mt-8 inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-ember/50 hover:decoration-ember">Zpět na úvod</Link>
               </div>
             ) : (
               <form onSubmit={submit} className="space-y-7">
@@ -162,7 +167,7 @@ export default function ContactPage() {
                 {state === "error" && <p className="text-red-600 text-sm">Odeslání se nezdařilo. Zkuste to prosím znovu nebo napište na {company.email}.</p>}
 
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
-                  <p className="text-xs text-muted max-w-xs">Odesláním souhlasíte se <Link to="/ochrana-osobnich-udaju" className="underline">zpracováním osobních údajů</Link> za účelem odpovědi.</p>
+                  <p className="text-xs text-muted max-w-xs">Odesláním souhlasíte se <Link href="/ochrana-osobnich-udaju" className="underline">zpracováním osobních údajů</Link> za účelem odpovědi.</p>
                   <button disabled={state === "sending"} className="group inline-flex items-center justify-center gap-2 bg-ink text-white rounded-full px-7 py-4 font-semibold hover:bg-ember transition-colors disabled:opacity-60">
                     {state === "sending" ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                     Odeslat poptávku

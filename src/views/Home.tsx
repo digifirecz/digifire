@@ -1,6 +1,7 @@
+"use client";
 import { ToolIcon } from "../components/ToolIcon";
 import { useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
@@ -38,13 +39,13 @@ function Hero() {
             <br />
             <SplitReveal text="digitální projekty." delay={0.08} />
           </h1>
-          <motion.p initial={{ y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.5 }} className="mt-8 t-lead text-white/70 max-w-xl">
+          <p className="hero-rise mt-8 t-lead text-white/70 max-w-xl">
             Rozjedeme nový projekt od nuly, nebo <Squiggle>posílíme ten</Squiggle>, který už běží. Weby, sítě, reklama, design i data.
-          </motion.p>
-          <motion.div initial={{ y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.5 }} className="mt-10 flex flex-wrap items-center gap-3">
+          </p>
+          <div className="hero-rise mt-10 flex flex-wrap items-center gap-3">
             <ButtonLink to="/kontakt" variant="fire">Zapálit projekt</ButtonLink>
             <ButtonLink to="/sluzby" variant="outline">Co děláme</ButtonLink>
-          </motion.div>
+          </div>
           <p className="mt-8 text-sm text-white/55">Nezávazná konzultace zdarma · Odpověď do 24 hodin</p>
         </div>
       </Container>

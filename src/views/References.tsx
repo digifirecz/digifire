@@ -1,3 +1,4 @@
+"use client";
 import { SiteLayout } from "../components/Layout";
 import { Container, Reveal, PageHero, ButtonLink, Squiggle } from "../components/ui";
 import { ReferenceCard } from "../components/ReferenceCard";

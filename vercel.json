@@ -1,4 +1,4 @@
 {
-  "rewrites": [{ "source": "/((?!api/|assets/|img/|favicon.svg|logo.svg|logo-white.svg|logo-symbol.svg).*)", "destination": "/index.html" }],
+  "framework": "nextjs",
   "crons": [{ "path": "/api/keepalive", "schedule": "0 6 * * *" }]
 }
