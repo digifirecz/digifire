@@ -1,10 +1,12 @@
 "use client";
+import { useI18n } from "../lib/site";
 import { motion } from "motion/react";
 
 type Mood = "happy" | "wink" | "fire" | "idea" | "wave";
 
 /** Maskot digifire — zápalka s pixelovou hlavou, která všude něco zapálí. */
 export function Jiskra({ mood = "happy", body = "#0B0B0C", head = "#FF4D00", className = "" }: { mood?: Mood; body?: string; head?: string; className?: string }) {
+  const label = useI18n().t.mascot;
   const eyes =
     mood === "wink" ? (<><rect x="40" y="38" width="7" height="7" fill="#fff" /><path d="M53 42h8" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" /></>)
     : mood === "fire" ? (<path d="M39 44l4.5-5 4.5 5M53 44l4.5-5 4.5 5" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />)
@@ -14,7 +16,7 @@ export function Jiskra({ mood = "happy", body = "#0B0B0C", head = "#FF4D00", cla
   const flame = "M0 -22C3 -12 11 -8 11 0a11 11 0 0 1-22 0C-11 -8 -3 -12 0 -22Z";
 
   return (
-    <svg viewBox="0 0 100 120" className={className} role="img" aria-label="Jiskra, maskot digifire">
+    <svg viewBox="0 0 100 120" className={className} role="img" aria-label={label}>
       <motion.g animate={{ scaleY: [1, 1.08, 0.96, 1] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} style={{ originX: "50.5px", originY: "26px" }}>
         <path transform={`translate(50.5 24) scale(${flameScale})`} d={flame} fill="#FFB020" />
         <path transform={`translate(50.5 25) scale(${flameScale * 0.55})`} d={flame} fill="#fff" opacity=".55" />

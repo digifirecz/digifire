@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import { services } from "./content";
+import { services as servicesEn } from "./content.en";
+import { localeOf, translatePath } from "./i18n";
 
 export const SITE = "https://www.digifire.cz";
 const BRAND = "digifire";
 
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "digifire — Zapalujeme digitální projekty" };
+const OG = {
+  cs: { url: "/opengraph-image", width: 1200, height: 630, alt: "digifire — Zapalujeme digitální projekty" },
+  en: { url: "/en/og-image.png", width: 1200, height: 630, alt: "digifire — Igniting digital projects" },
+};
 
 export interface PageMeta { title: string; description: string }
 
-/** Titulky a popisy stránek pro Google a sdílení na sítích. */
+/** Titulky a popisy stránek pro Google a sdílení na sítích (česky i anglicky). */
 export const pages: Record<string, PageMeta> = {
   "/": {
     title: `${BRAND} — Zapalujeme digitální projekty`,
@@ -34,17 +39,53 @@ export const pages: Record<string, PageMeta> = {
     title: `${s.title} | ${BRAND}`,
     description: s.short.length > 120 ? s.short : `${s.short} Na míru vašemu podnikání, s měřitelnými výsledky.`,
   }])),
+
+  "/en": {
+    title: `${BRAND} — Igniting digital projects`,
+    description: "Digital agency from Brno, Czech Republic. Websites and e-shops, apps, social media, online advertising, design and data reporting. Tailored, with measurable results.",
+  },
+  "/en/services": {
+    title: `Services — websites, apps, marketing and design | ${BRAND}`,
+    description: "Websites and e-shops, custom apps, API and AI automation, social media, online marketing, design, reporting and maintenance. We'll choose what helps you most.",
+  },
+  "/en/portfolio": {
+    title: `Portfolio and references | ${BRAND}`,
+    description: "Project showcases and client references: websites, e-shops, apps, campaigns and design by digifire.",
+  },
+  "/en/contact": {
+    title: `Contact — free initial consultation | ${BRAND}`,
+    description: "Tell us a few lines about your project. We'll reply within 24 hours and propose a tailored solution. Brno and online across the Czech Republic.",
+  },
+  "/en/privacy": {
+    title: `Privacy policy | ${BRAND}`,
+    description: "How digifire processes personal data from the contact form.",
+  },
+  ...Object.fromEntries(servicesEn.map((s) => [`/en/services/${s.slug}`, {
+    title: `${s.title} | ${BRAND}`,
+    description: s.short.length > 120 ? s.short : `${s.short} Tailored to your business, with measurable results.`,
+  }])),
 };
 
-/** Metadata stránky pro Next.js: titulek, popis, kanonická adresa a náhled pro sdílení. */
+/** Odkazy na obě jazykové verze stránky (hreflang). */
+export function languageAlternates(path: string) {
+  return { cs: translatePath(path, "cs"), en: translatePath(path, "en"), "x-default": translatePath(path, "cs") };
+}
+
+/** Metadata stránky pro Next.js: titulek, popis, kanonická adresa, jazykové verze a náhled pro sdílení. */
 export function pageMetadata(path: string): Metadata {
   const m = pages[path];
+  const locale = localeOf(path);
+  const og = OG[locale];
   return {
     title: { absolute: m.title },
     description: m.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: languageAlternates(path) },
     // Celý blok openGraph se u stránky přepisuje → opakujeme i společné hodnoty a obrázek.
-    openGraph: { type: "website", siteName: "digifire", locale: "cs_CZ", title: m.title, description: m.description, url: path, images: [OG_IMAGE] },
-    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: [OG_IMAGE.url] },
+    openGraph: {
+      type: "website", siteName: BRAND, locale: locale === "en" ? "en_US" : "cs_CZ",
+      alternateLocale: locale === "en" ? "cs_CZ" : "en_US",
+      title: m.title, description: m.description, url: path, images: [og],
+    },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: [og.url] },
   };
 }

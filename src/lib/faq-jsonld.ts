@@ -1,8 +1,9 @@
-import { getSiteData } from "../../../lib/site-data";
+import { getSiteData } from "./site-data";
+import type { Locale } from "../i18n";
 
 /** Časté otázky jako strukturovaná data (Google je může zobrazit přímo ve výsledcích). */
-export async function content_faq_jsonld() {
-  const { faq } = await getSiteData();
+export async function faqJsonLd(locale: Locale) {
+  const { faq } = await getSiteData(locale);
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

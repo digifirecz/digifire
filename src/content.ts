@@ -22,7 +22,7 @@ export interface Service {
 export const company = {
   name: "digifire",
   legal: "digifire", // TODO: obchodní jméno / IČO
-  tagline: "Zapalujeme digitální projekty.",
+  tagline: "Zapalujeme digitální projekty",
   email: "hello@digifire.cz", // TODO
   phone: "+420 777 000 000", // TODO
   city: "Brno",
@@ -199,16 +199,24 @@ export const story = [
   { step: "04", title: "Oheň", text: "Nenecháme to vyhasnout. Staráme se, zlepšujeme a rozvíjíme dál." },
 ];
 
+/** Pruh s čísly pod úvodem. Jen pravdivé údaje; až budou projekty, přidejte např. { value: "12", unit: "", label: "dokončených projektů" }. */
+export const stats = [
+  { value: "4", unit: "+", label: "roky praxe v IT" },
+  { value: "8", unit: "", label: "oblastí digitálu" },
+  { value: "24", unit: " h", label: "na odpověď" },
+  { value: "0", unit: " Kč", label: "za úvodní konzultaci" },
+];
+
 export const process = [
   { step: "01", image: "/img/kroky/krok-1.jpg", title: "Úvodní hovor", text: "Probereme cíle a představy. Zdarma a nezávazně." },
-  { step: "02", image: "/img/kroky/krok-2.jpg", title: "Návrh na míru", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
+  { step: "02", image: "/img/kroky/krok-2.jpg", title: "Návrh", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
   { step: "03", image: "/img/kroky/krok-3.jpg", title: "Realizace", text: "Průběžně ukazujeme výsledky. Poslední slovo máte vy." },
-  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Spuštění a péče", text: "Spustíme a dál se staráme o výsledky." },
+  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Spuštění", text: "Spustíme a dál měříme, vyhodnocujeme a ladíme k růstu." },
 ];
 
 export const values: { icon: IconName; title: string; text: string }[] = [
   { icon: "Zap", title: "Snadné a rychlé", text: "Intuitivní ovládání a rychlé načítání. Bez návodu, bez čekání." },
-  { icon: "ShieldCheck", title: "Moderní a bez chyb", text: "Čistý design otestovaný na každém zařízení. Připravený růst s vámi." },
+  { icon: "ShieldCheck", title: "Bezpečné a spolehlivé", text: "Zabezpečení a ochrana dat od prvního řádku kódu. Otestované na každém zařízení." },
   { icon: "BarChart", title: "Měřitelné výsledky", text: "Vše měříme a reportujeme. Každá koruna jde tam, kde přináší nejvíc." },
   { icon: "Handshake", title: "Zákazník na prvním místě", text: "Co jde splnit, splníme. A vše řešíte s jedním člověkem." },
 ]

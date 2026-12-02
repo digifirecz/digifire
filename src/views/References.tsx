@@ -2,16 +2,17 @@
 import { SiteLayout } from "../components/Layout";
 import { Container, Reveal, PageHero, ButtonLink, Squiggle } from "../components/ui";
 import { ReferenceCard } from "../components/ReferenceCard";
-import { useSite } from "../lib/site";
+import { useSite, useI18n } from "../lib/site";
 
 export default function ReferencesPage() {
   const { references } = useSite();
+  const { t, path } = useI18n();
   return (
     <SiteLayout>
       <PageHero
-        eyebrow="Portfolio"
-        title={<>Projekty, které <Squiggle>hoří</Squiggle></>}
-        text="Weby, sítě a kampaně, které jsme navrhli a postavili. U ukázkových projektů je vidět, jak bychom to udělali pro vás."
+        eyebrow={t.nav.portfolio}
+        title={<>{t.home.refsTitle[0]}<Squiggle>{t.home.refsTitle[1]}</Squiggle></>}
+        text={t.portfolio.text}
       />
       <section className="py-16 sm:py-24 bg-white">
         <Container>
@@ -23,9 +24,9 @@ export default function ReferencesPage() {
             </div>
           ) : (
             <Reveal className="rounded-[28px] bg-paper p-10 sm:p-14 text-center max-w-2xl mx-auto">
-              <h2 className="t-h3">První projekty právě vznikají</h2>
-              <p className="mt-3 text-muted">Chcete, aby tu byl ten váš? Ozvěte se a domluvíme se.</p>
-              <div className="mt-8"><ButtonLink to="/kontakt" variant="dark">Zapálit projekt</ButtonLink></div>
+              <h2 className="t-h3">{t.portfolio.emptyTitle}</h2>
+              <p className="mt-3 text-muted">{t.portfolio.emptyText}</p>
+              <div className="mt-8"><ButtonLink to={path("contact")} variant="dark">{t.cta.ignite}</ButtonLink></div>
             </Reveal>
           )}
         </Container>

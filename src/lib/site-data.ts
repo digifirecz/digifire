@@ -1,5 +1,6 @@
 import "server-only";
 import * as content from "../content";
+import { contents, type Locale } from "../i18n";
 import type { Reference } from "../content";
 import type { SiteData, Testimonial, ClientLogo, FaqItem } from "./site";
 
@@ -28,7 +29,8 @@ const list = async <T,>(table: string) => {
 };
 
 /** Načte obsah webu z databáze (na serveru, s mezipamětí). Co chybí, doplní z content.ts. */
-export async function getSiteData(): Promise<SiteData> {
+export async function getSiteData(locale: Locale = "cs"): Promise<SiteData> {
+  const local = contents[locale];
   const [references, testimonials, clients, faq, settings] = await Promise.all([
     list<Reference>("portfolio"),
     list<Testimonial>("testimonials"),
@@ -39,13 +41,15 @@ export async function getSiteData(): Promise<SiteData> {
   const c = settings?.[0]?.data ?? {};
   const pick = (v?: string) => (v && v.trim() ? v.trim() : undefined);
   return {
+    locale,
     company: {
-      ...content.company,
+      ...local.company,
       email: pick(c.email) ?? content.company.email,
       phone: pick(c.phone) ?? content.company.phone,
       legal: pick(c.legal) ?? content.company.legal,
       address: pick(c.address) ?? content.company.address,
-      area: pick(c.area) ?? content.company.area,
+      // oblast působení je text → v angličtině vždy z content.en.ts
+      area: locale === "cs" ? pick(c.area) ?? local.company.area : local.company.area,
       social: {
         facebook: pick(c.facebook) ?? content.company.social.facebook,
         instagram: pick(c.instagram) ?? content.company.social.instagram,
@@ -55,6 +59,7 @@ export async function getSiteData(): Promise<SiteData> {
     references: (references ?? content.references).map((r) => ({ ...r, did: Array.isArray(r.did) ? r.did : [] })),
     testimonials: testimonials ?? content.testimonials,
     clients: clients ?? content.clients,
-    faq: faq ?? content.faq,
+    // FAQ v administraci je česky → anglická verze bere překlad z content.en.ts
+    faq: locale === "cs" ? faq ?? content.faq : local.faq,
   };
 }

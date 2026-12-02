@@ -4,7 +4,7 @@ import { Container, Eyebrow, Reveal, PageHero, ButtonLink, Squiggle, Note } from
 import { Jiskra } from "../components/Jiskra";
 import { LogoMark } from "../components/Logo";
 import { values } from "../content";
-import { useSite } from "../lib/site";
+import { useSite, useI18n } from "../lib/site";
 
 export function AboutPage() {
   return (
@@ -68,12 +68,13 @@ export function AboutPage() {
 }
 
 export function NotFoundPage() {
+  const { t, path } = useI18n();
   return (
     <SiteLayout cta={false}>
-      <PageHero eyebrow="Chyba 404" title="Tady nic nehoří." text="Stránka, kterou hledáte, neexistuje nebo se přesunula.">
+      <PageHero eyebrow={t.notFound.eyebrow} title={t.notFound.title} text={t.notFound.text}>
         <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink to="/" variant="fire">Zpět na úvod</ButtonLink>
-          <ButtonLink to="/sluzby" variant="outline">Co děláme</ButtonLink>
+          <ButtonLink to={path("home")} variant="fire">{t.notFound.home}</ButtonLink>
+          <ButtonLink to={path("services")} variant="outline">{t.nav.services}</ButtonLink>
         </div>
       </PageHero>
     </SiteLayout>
@@ -82,15 +83,16 @@ export function NotFoundPage() {
 
 export function PrivacyPage() {
   const { company } = useSite();
+  const { t: { privacy: t } } = useI18n();
   return (
     <SiteLayout cta={false}>
-      <PageHero eyebrow="Právní informace" title="Ochrana osobních údajů" />
+      <PageHero eyebrow={t.eyebrow} title={t.title} />
       <section className="py-16">
         <Container className="max-w-3xl space-y-5 text-muted leading-relaxed">
-          <p>Správcem osobních údajů je {company.legal}. Údaje z kontaktního formuláře (jméno, e-mail, telefon, společnost a zpráva) zpracováváme výhradně za účelem odpovědi na vaši poptávku, na základě oprávněného zájmu a po dobu nezbytně nutnou, nejdéle 24 měsíců.</p>
-          <p>Údaje nepředáváme třetím stranám s výjimkou poskytovatelů technické infrastruktury (hosting, databáze), kteří je zpracovávají na základě smlouvy.</p>
-          <p>Máte právo na přístup, opravu, výmaz, omezení zpracování a vznést námitku. Napište nám na <a className="text-ember underline" href={`mailto:${company.email}`}>{company.email}</a>. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů.</p>
-          <p className="text-sm">Tento text je vzorový. Před spuštěním ho nechte zkontrolovat.</p>
+          <p>{t.p1(company.legal)}</p>
+          <p>{t.p2}</p>
+          <p>{t.p3[0]}<a className="text-ember underline" href={`mailto:${company.email}`}>{company.email}</a>{t.p3[1]}</p>
+          <p className="text-sm">{t.note}</p>
         </Container>
       </section>
     </SiteLayout>

@@ -8,8 +8,7 @@ import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from "../components/ui";
 import { SplitReveal } from "../components/fx";
-import { services, paths, process, values, images, tools } from "../content";
-import { useSite } from "../lib/site";
+import { useSite, useI18n } from "../lib/site";
 import { ReferenceCard } from "../components/ReferenceCard";
 import { ServiceCard } from "../components/ServiceCard";
 
@@ -26,6 +25,7 @@ function SectionHead({ eyebrow, title, text, light = false }: { eyebrow: string;
 
 /* 1 ---------- ÚVOD: co děláte? ---------- */
 function Hero() {
+  const { c, t, path } = useI18n();
   return (
     <section className="relative overflow-hidden bg-ink text-white">
       {/* Pozadí: jemná mřížka + oranžová záře */}
@@ -34,31 +34,45 @@ function Hero() {
       <div className="absolute -bottom-56 -left-40 w-[520px] h-[520px] rounded-full bg-ember/10 blur-[140px] pointer-events-none" />
 
       <Container className="relative pt-40 sm:pt-48 pb-24 sm:pb-32">
+        <div className="relative">
         {/* Vpravo velká zápalka z loga se štítky služeb (jen na větších obrazovkách) */}
-        <div className="hidden lg:block absolute right-8 top-1/2 -translate-y-[42%] w-[300px] xl:w-[400px]">
+        <div className="hidden lg:block absolute right-0 top-1/2 -translate-y-[45%] w-[300px] xl:w-[400px]">
           <HeroMark />
         </div>
         <div className="relative max-w-4xl">
           <h1 className="t-display">
-            <SplitReveal text="Zapalujeme" delay={0} wordClass={() => "text-ember"} />
+            <SplitReveal text={t.home.h1[0]} delay={0} wordClass={() => "text-ember"} />
             <br />
-            <SplitReveal text="digitální projekty." delay={0.08} />
+            <SplitReveal text={t.home.h1[1]} delay={0.08} />
           </h1>
-          <p className="hero-rise mt-8 t-lead text-white/70 max-w-xl">
-            Rozjedeme nový projekt od nuly, nebo <Squiggle>posílíme ten</Squiggle>, který už běží. Weby, sítě, reklama, design i data.
+          <p className="hero-rise mt-8 t-lead text-white/70 max-w-xl xl:max-w-2xl">
+            {t.home.lead[0]}<Squiggle>{t.home.lead[1]}</Squiggle>{t.home.lead[2]}
           </p>
           <div className="hero-rise mt-10 flex flex-wrap items-center gap-3">
-            <ButtonLink to="/kontakt" variant="fire">Zapálit projekt</ButtonLink>
-            <ButtonLink to="/sluzby" variant="outline">Co děláme</ButtonLink>
+            <ButtonLink to={path("contact")} variant="fire">{t.cta.ignite}</ButtonLink>
+            <ButtonLink to={path("services")} variant="outline">{t.home.whatWeDo}</ButtonLink>
           </div>
-          <p className="mt-8 text-sm text-white/55">Nezávazná konzultace zdarma · Odpověď do 24 hodin</p>
         </div>
+        </div>
+
+        {/* Pruh s čísly: jen pravdivé údaje, které zákazníkovi něco slibují */}
+        <dl className="hero-rise relative mt-16 sm:mt-20 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+          {c.stats.map((st) => (
+            <div key={st.label}>
+              <dt className="sr-only">{st.label}</dt>
+              <dd className="font-display font-bold tracking-[-0.03em] text-4xl sm:text-5xl leading-none text-white">
+                {st.value}<span className="text-ember">{st.unit}</span>
+              </dd>
+              <dd className="mt-2 text-sm sm:text-[15px] text-white/60">{st.label}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
 
       {/* Šipka dolů: naznačuje, že stránka pokračuje */}
       <motion.a
         href="#co-delame"
-        aria-label="Pokračovat na Co děláme"
+        aria-label={t.home.scrollDown}
         onClick={(e) => { e.preventDefault(); document.getElementById("co-delame")?.scrollIntoView({ behavior: "smooth" }); }}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/25 text-white/80 flex items-center justify-center hover:border-white hover:bg-white/10 hover:text-white transition-colors duration-300"
@@ -73,15 +87,16 @@ function Hero() {
 
 /* 2 ---------- CO DĚLÁME: co přesně umíte? ---------- */
 function Services() {
+  const { c, t, path } = useI18n();
   return (
     <section id="co-delame" className="py-20 sm:py-28 bg-white border-b border-ink/10 scroll-mt-16">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <SectionHead eyebrow="Co děláme" title="Celý váš digitál pod jednou střechou" text="Vše na míru vašim potřebám. Poradíme, co vám pomůže nejvíc." />
-          <Reveal className="shrink-0"><ButtonLink to="/sluzby" variant="outlineDark">Všechny služby</ButtonLink></Reveal>
+          <SectionHead eyebrow={t.home.whatWeDo} title={t.home.servicesTitle} text={t.home.servicesText} />
+          <Reveal className="shrink-0"><ButtonLink to={path("services")} variant="outlineDark">{t.home.allServices}</ButtonLink></Reveal>
         </div>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {services.map((s, i) => (
+          {c.services.map((s, i) => (
             <Reveal key={s.slug} delay={(i % 4) * 0.06}>
               <ServiceCard s={s} />
             </Reveal>
@@ -95,12 +110,13 @@ function Services() {
 
 /* 2b ---------- PRACUJEME S: živý běžící pás nástrojů ---------- */
 function ToolsMarquee() {
-  const all = tools.flatMap((g) => g.items.map((name) => ({ name, group: g.group })));
+  const { c, t } = useI18n();
+  const all = c.tools.flatMap((g) => g.items.map((name) => ({ name, group: g.group })));
   const half = Math.ceil(all.length / 2);
   const rows = [all.slice(0, half), all.slice(half)];
   return (
     <div className="mt-14 pt-10 border-t border-ink/10">
-      <div className="text-sm font-semibold">Pracujeme s</div>
+      <div className="text-sm font-semibold">{t.home.workWith}</div>
       <div className="mt-6 space-y-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         {rows.map((row, r) => (
           <div key={r} className="group/row flex w-max">
@@ -125,15 +141,17 @@ function ToolsMarquee() {
 
 /* 3 ---------- PROČ MY: proč zrovna vy? ---------- */
 function WhyUs() {
+  const { c, t, path } = useI18n();
+  const [a, b, end] = t.home.whyTitle;
   return (
     <section className="py-20 sm:py-28">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <SectionHead eyebrow="Proč s námi spolupracovat" title={<>Hezké. A hlavně <Squiggle>funkční</Squiggle>.</>} />
-          <Reveal className="shrink-0"><ButtonLink to="/portfolio" variant="outlineDark">Prohlédnout portfolio</ButtonLink></Reveal>
+          <SectionHead eyebrow={t.home.whyEyebrow} title={<>{a}<Squiggle>{b}</Squiggle>{end}</>} />
+          <Reveal className="shrink-0"><ButtonLink to={path("portfolio")} variant="outlineDark">{t.home.viewPortfolio}</ButtonLink></Reveal>
         </div>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {values.map((v, i) => (
+          {c.values.map((v, i) => (
             <Reveal key={v.title} delay={i * 0.06}>
               <span className="w-12 h-12 rounded-2xl bg-ember/10 text-ember flex items-center justify-center"><Icon name={v.icon} /></span>
               <h3 className="mt-5 t-h4">{v.title}</h3>
@@ -148,12 +166,13 @@ function WhyUs() {
 
 /* 4 ---------- POSTUP: jak to bude vypadat? ---------- */
 function Process() {
+  const { c, t } = useI18n();
   return (
     <section id="jak-pracuji" className="py-20 sm:py-28 bg-white border-y border-ink/10 scroll-mt-20">
       <Container>
-        <SectionHead eyebrow="Jak pracujeme" title="Čtyři kroky ke spuštění" />
+        <SectionHead eyebrow={t.home.processEyebrow} title={t.home.processTitle} />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-          {process.map((p, i) => (
+          {c.process.map((p, i) => (
             <Reveal key={p.step} delay={i * 0.06} className="group/step">
               <div className="mb-8 aspect-[4/3] rounded-3xl overflow-hidden bg-sand">
                 <Photo src={p.image} alt={p.title} className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/step:scale-[1.04]" />
@@ -175,13 +194,14 @@ function Process() {
 /* 5 ---------- REFERENCE: máte to za sebou? (zobrazí se po doplnění v content.ts) ---------- */
 function References() {
   const { references } = useSite();
+  const { t, path } = useI18n();
   if (references.length === 0) return null;
   return (
     <section className="py-20 sm:py-28">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <SectionHead eyebrow="Portfolio" title={<>Projekty, které <Squiggle>hoří</Squiggle></>} />
-          <Reveal className="shrink-0"><ButtonLink to="/portfolio" variant="outlineDark">Celé portfolio</ButtonLink></Reveal>
+          <SectionHead eyebrow={t.nav.portfolio} title={<>{t.home.refsTitle[0]}<Squiggle>{t.home.refsTitle[1]}</Squiggle></>} />
+          <Reveal className="shrink-0"><ButtonLink to={path("portfolio")} variant="outlineDark">{t.home.fullPortfolio}</ButtonLink></Reveal>
         </div>
         <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {references.slice(0, 3).map((r, i) => (
@@ -195,12 +215,13 @@ function References() {
 
 /* 5b ---------- RECENZE (jen skutečné; zobrazí se po doplnění) ---------- */
 function Testimonials() {
-  const { company, testimonials } = useSite();
+  const { testimonials } = useSite();
+  const { t: tr } = useI18n();
   if (testimonials.length === 0) return null;
   return (
     <section className="pb-20 sm:pb-28">
       <Container>
-        <SectionHead eyebrow="Recenze" title="Co říkají klienti" />
+        <SectionHead eyebrow={tr.home.reviewsEyebrow} title={tr.home.reviewsTitle} />
         <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 0.06} className="flex flex-col rounded-3xl bg-white border border-ink/10 p-7">
@@ -220,11 +241,12 @@ function Testimonials() {
 /* 1b ---------- LOGA KLIENTŮ (zobrazí se po doplnění) ---------- */
 function ClientLogos() {
   const { clients } = useSite();
+  const { t } = useI18n();
   if (clients.length === 0) return null;
   return (
     <section className="pt-14 sm:pt-16">
       <Container>
-        <p className="text-sm text-muted text-center">Důvěřují nám</p>
+        <p className="text-sm text-muted text-center">{t.home.trustedBy}</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
           {clients.map((c) => c.logo
             ? <img key={c.name} src={c.logo} alt={c.name} className="h-8 w-auto opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition" />

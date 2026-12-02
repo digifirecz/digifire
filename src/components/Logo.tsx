@@ -43,7 +43,7 @@ export function Wordmark({ className = "h-6 w-auto", gradient = false, title = "
 export function Logo({ dark = false, className = "" }: { dark?: boolean; className?: string }) {
   return (
     <span className={`inline-flex items-center gap-0 ${dark ? "text-ink" : "text-white"} ${className}`}>
-      <LogoMark className="w-11 h-11 -ml-1.5 -mr-0.5" tone="current" />
+      <LogoMark className="w-11 h-11 -ml-1.5 -mr-0.5 translate-y-[3px]" tone="current" />
       <Wordmark className="h-[19px] w-auto" />
     </span>
   );

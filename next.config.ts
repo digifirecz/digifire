@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
     ];
   },
   poweredByHeader: false,
+  // Web má dvě kořenové šablony (cs a en) → společná stránka 404 pro neexistující adresy.
+  experimental: { globalNotFound: true },
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2678400 },
 };
 
 export default nextConfig;

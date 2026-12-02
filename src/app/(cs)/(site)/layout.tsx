@@ -1,8 +1,8 @@
-import { SiteProvider } from "../../lib/site";
-import { getSiteData } from "../../lib/site-data";
+import { SiteProvider } from "@/lib/site";
+import { getSiteData } from "@/lib/site-data";
 
 /** Veřejný web: obsah z adminu se načte na serveru a obnovuje se každou minutu. */
 export default async function SiteRootLayout({ children }: { children: React.ReactNode }) {
-  const data = await getSiteData();
+  const data = await getSiteData("cs");
   return <SiteProvider data={data}>{children}</SiteProvider>;
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
 import { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy } from "lucide-react";
@@ -43,8 +44,13 @@ export function Note({ children, className = "" }: { children: ReactNode; classN
   return <span className={`font-hand text-2xl text-ember leading-none ${className}`}>{children}</span>;
 }
 
-/** Fotka s decentním zástupným blokem, dokud soubor neexistuje. */
-export function Photo({ src, alt, className = "", fallback }: { src?: string; alt: string; className?: string; fallback?: ReactNode }) {
+/** Fotka s decentním zástupným blokem, dokud soubor neexistuje.
+ *  Přes next/image → automaticky AVIF/WebP a velikost podle obrazovky (mobil nestahuje velkou verzi). */
+export function Photo({
+  src, alt, className = "", fallback,
+  sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  priority = false,
+}: { src?: string; alt: string; className?: string; fallback?: ReactNode; sizes?: string; priority?: boolean }) {
   const [failed, setFailed] = useState(!src);
   if (failed && fallback) return <>{fallback}</>;
   if (failed)
@@ -54,20 +60,21 @@ export function Photo({ src, alt, className = "", fallback }: { src?: string; al
         <span className="opacity-70 px-4 text-center">{alt}</span>
       </div>
     );
-  return <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`object-cover ${className}`} />;
+  return (
+    <Image
+      src={src!} alt={alt} width={1200} height={750} sizes={sizes} priority={priority}
+      onError={() => setFailed(true)} className={`object-cover ${className}`}
+    />
+  );
 }
 
+/** Jemné vyjetí při scrollu. Čisté CSS + malý skript v HTML (src/app/layout.tsx):
+ *  obsah je vidět hned po načtení stránky, nečeká na stažení JavaScriptu. */
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <div className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}s` } : undefined} suppressHydrationWarning>
       {children}
-    </motion.div>
+    </div>
   );
 }
 

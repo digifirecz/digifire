@@ -7,28 +7,35 @@ import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from
 import { Logo } from "./Logo";
 import { Container, Eyebrow, Reveal } from "./ui";
 import { SmoothScroll } from "./fx";
-import { paths } from "../content";
-import { useSite } from "../lib/site";
+import { useSite, useI18n } from "../lib/site";
+import { translatePath, type PageKey } from "../i18n";
 
-const navItems = [
-  { to: "/sluzby", label: "Co děláme" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/kontakt", label: "Kontakt" },
+const NAV: { key: PageKey; label: "services" | "portfolio" | "contact" }[] = [
+  { key: "services", label: "services" },
+  { key: "portfolio", label: "portfolio" },
+  { key: "contact", label: "contact" },
 ];
 
-/** Přepínač jazyků. EN je zatím neaktivní, dokud nebude anglická verze. */
+/** Přepínač jazyků: odkaz na stejnou stránku v druhém jazyce. */
 function LangSwitch({ onDark }: { onDark: boolean }) {
+  const { locale, t } = useI18n();
+  const pathname = usePathname();
   const base = "px-2.5 py-1 rounded-full text-xs font-semibold transition-colors";
+  const active = onDark ? "bg-white text-ink" : "bg-ink text-white";
+  const idle = onDark ? "text-white/60 hover:text-white" : "text-ink/50 hover:text-ink";
   return (
-    <div className={`flex items-center rounded-full border p-0.5 ${onDark ? "border-white/20" : "border-ink/15"}`} role="group" aria-label="Jazyk">
-      <span className={`${base} ${onDark ? "bg-white text-ink" : "bg-ink text-white"}`} aria-current="true">CZ</span>
-      <span className={`${base} cursor-not-allowed ${onDark ? "text-white/40" : "text-ink/35"}`} title="Anglická verze se připravuje" aria-disabled="true">EN</span>
+    <div className={`flex items-center rounded-full border p-0.5 ${onDark ? "border-white/20" : "border-ink/15"}`} role="group" aria-label={t.nav.language}>
+      {(["cs", "en"] as const).map((l) => l === locale
+        ? <span key={l} className={`${base} ${active}`} aria-current="true">{l === "cs" ? "CZ" : "EN"}</span>
+        : <a key={l} href={translatePath(pathname, l)} hrefLang={l} lang={l} className={`${base} ${idle}`}>{l === "cs" ? "CZ" : "EN"}</a>)}
     </div>
   );
 }
 
 function Nav() {
   const { company } = useSite();
+  const { t, path } = useI18n();
+  const navItems = NAV.map((n) => ({ to: path(n.key), label: t.nav[n.label] }));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -48,7 +55,7 @@ function Nav() {
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? "bg-paper/90 backdrop-blur-md border-b border-ink/10" : ""}`}>
         <Container className="relative flex items-center justify-between h-[72px]">
-          <Link href="/" aria-label="digifire — domů"><Logo dark={!onDark} /></Link>
+          <Link href={path("home")} aria-label={t.nav.home}><Logo dark={!onDark} /></Link>
           <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             {navItems.map((i) => (
               <Link key={i.to} href={i.to} aria-current={pathname.startsWith(i.to) ? "page" : undefined} className={`text-[15px] font-medium transition-colors ${onDark ? (pathname.startsWith(i.to) ? "text-white" : "text-white/70 hover:text-white") : (pathname.startsWith(i.to) ? "text-ink" : "text-ink/60 hover:text-ink")}`}>
@@ -58,7 +65,7 @@ function Nav() {
           </nav>
           <div className="flex items-center gap-2">
             <LangSwitch onDark={onDark} />
-            <button onClick={() => setOpen(!open)} className={`md:hidden w-11 h-11 rounded-full border flex flex-col items-center justify-center gap-1.5 ${onDark ? "border-white/25" : "border-ink/15"}`} aria-label="Menu">
+            <button onClick={() => setOpen(!open)} className={`md:hidden w-11 h-11 rounded-full border flex flex-col items-center justify-center gap-1.5 ${onDark ? "border-white/25" : "border-ink/15"}`} aria-label={t.nav.menu}>
               <span className={`block h-0.5 w-5 transition-transform ${onDark ? "bg-white" : "bg-ink"} ${open ? "translate-y-1 rotate-45" : ""}`} />
               <span className={`block h-0.5 w-5 transition-transform ${onDark ? "bg-white" : "bg-ink"} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
             </button>
@@ -84,17 +91,18 @@ function Nav() {
 
 /** Plný závěr úvodní stránky: „S čím přicházíte?“ se dvěma cestami. Plynule přechází do patičky. */
 export function CtaPaths() {
+  const { c, t, path } = useI18n();
   return (
     <section className="relative overflow-hidden bg-ink text-white pt-20 sm:pt-28 pb-16 sm:pb-20">
       <div className="absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"><div className="absolute inset-0 bg-grid" /></div>
       <div className="absolute -top-40 -right-40 w-[700px] h-[600px] rounded-full bg-ember/20 blur-[150px] pointer-events-none" />
       <Container className="relative">
         <Reveal className="max-w-3xl">
-          <Eyebrow light>Pojďme se spojit</Eyebrow>
-          <h2 className="mt-3 t-h2">S čím přicházíte?</h2>
+          <Eyebrow light>{t.cta.pathsEyebrow}</Eyebrow>
+          <h2 className="mt-3 t-h2">{t.cta.pathsTitle}</h2>
         </Reveal>
         <div className="mt-10 grid md:grid-cols-2 gap-5">
-          {paths.map((p, i) => {
+          {c.paths.map((p, i) => {
             const fire = i === 0;
             return (
               <Reveal key={p.tag} delay={i * 0.08}>
@@ -102,7 +110,7 @@ export function CtaPaths() {
                   <span className={`self-start rounded-full px-3.5 py-1 text-sm font-semibold ${fire ? "bg-ember/10 text-ember" : "bg-ink/5"}`}>{p.tag}</span>
                   <h3 className="mt-7 t-h3 sm:text-4xl">{p.title}</h3>
                   <p className="mt-3 t-lead flex-1 text-muted">{p.text}</p>
-                  <Link href={`/kontakt?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors duration-300 ease-out ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
+                  <Link href={`${path("contact")}?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors duration-300 ease-out ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
                     {p.cta} <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -111,9 +119,9 @@ export function CtaPaths() {
           })}
         </div>
         <p className="mt-10 text-center text-white/60">
-          Nevíte, kam se zařadit?{" "}
-          <Link href="/kontakt" className="group inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-ember hover:text-ember">
-            Napište nám pár vět <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          {t.cta.unsure}{" "}
+          <Link href={path("contact")} className="group inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 decoration-ember hover:text-ember">
+            {t.cta.writeUs} <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </p>
       </Container>
@@ -123,13 +131,14 @@ export function CtaPaths() {
 
 /** Krátký závěr podstránek: jeden řádek s výzvou nad patičkou. */
 export function CtaBand() {
+  const { t, path } = useI18n();
   return (
     <section className="bg-ink text-white pt-16 sm:pt-20 pb-10">
       <Container>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-white/10">
-          <h2 className="t-h2">Máte projekt? <span className="text-ember">Pojďme to probrat.</span></h2>
-          <Link href="/kontakt" className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-[#e64500] transition-colors duration-300 ease-out">
-            Zapálit projekt <ArrowUpRight className="w-4 h-4" />
+          <h2 className="t-h2">{t.cta.bandTitle} <span className="text-ember">{t.cta.bandAccent}</span></h2>
+          <Link href={path("contact")} className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-[#e64500] transition-colors duration-300 ease-out">
+            {t.cta.ignite} <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </Container>
@@ -139,6 +148,7 @@ export function CtaBand() {
 
 function Footer({ flush }: { flush: boolean }) {
   const { company } = useSite();
+  const { t, path } = useI18n();
   const socials = [
     { I: Facebook, label: "Facebook", href: company.social.facebook },
     { I: Instagram, label: "Instagram", href: company.social.instagram },
@@ -170,7 +180,7 @@ function Footer({ flush }: { flush: boolean }) {
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/40">
           <span>© {new Date().getFullYear()} {company.legal}</span>
-          <Link href="/ochrana-osobnich-udaju" className="hover:text-white transition-colors">Ochrana osobních údajů</Link>
+          <Link href={path("privacy")} className="hover:text-white transition-colors">{t.footer.privacy}</Link>
         </div>
       </Container>
     </footer>

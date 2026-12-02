@@ -1,5 +1,5 @@
-import { PrivacyPage } from "../../../views/Company";
-import { pageMetadata } from "../../../seo";
+import { PrivacyPage } from "@/views/Company";
+import { pageMetadata } from "@/seo";
 
 export const metadata = pageMetadata("/ochrana-osobnich-udaju");
 
