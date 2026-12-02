@@ -1,5 +1,6 @@
 "use client";
 import { ToolIcon } from "../components/ToolIcon";
+import { StepArt } from "../components/StepArt";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -149,11 +150,16 @@ function Process() {
         <SectionHead eyebrow="Jak pracujeme" title="Čtyři kroky ke spuštění" />
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
           {process.map((p, i) => (
-            <Reveal key={p.step} delay={i * 0.06} className="relative pt-8 border-t border-ink/15">
-              <span className="absolute -top-[7px] left-0 w-3.5 h-3.5 rounded-full bg-ember" />
-              <div className="t-step">{p.step}</div>
-              <h3 className="mt-2 t-h3">{p.title}</h3>
-              <p className="mt-2 text-muted leading-relaxed">{p.text}</p>
+            <Reveal key={p.step} delay={i * 0.06} className="group/step">
+              <div className="mb-8 aspect-[4/3] rounded-3xl bg-paper p-5 transition-colors duration-500 group-hover/step:bg-[#FBF1E9]">
+                <StepArt index={i} title={p.title} />
+              </div>
+              <div className="relative pt-8 border-t border-ink/15">
+                <span className="absolute -top-[7px] left-0 w-3.5 h-3.5 rounded-full bg-ember" />
+                <div className="t-step">{p.step}</div>
+                <h3 className="mt-2 t-h3">{p.title}</h3>
+                <p className="mt-2 text-muted leading-relaxed">{p.text}</p>
+              </div>
             </Reveal>
           ))}
         </div>
