@@ -8,10 +8,8 @@ import type { Service } from "../content";
  *  Hover: karta se jemně nadzvedne a „zahřeje“ (teplejší pozadí), ikona se rozhoupe. */
 export function ServiceCard({ s, details = false }: { s: Service; details?: boolean }) {
   return (
-    <Link
-      href={`/sluzby/${s.slug}`}
-      className="group relative flex flex-col h-full rounded-3xl bg-paper overflow-hidden border border-transparent transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:bg-[#FBF1E9] hover:border-ember/15 hover:shadow-[0_28px_50px_-30px_rgba(255,77,0,0.45)]"
-    >
+    <Link href={`/sluzby/${s.slug}`} className="group block h-full rounded-3xl">
+      <div className="relative flex flex-col h-full rounded-3xl bg-paper overflow-hidden border border-transparent transition-[translate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:bg-[#FBF1E9] group-hover:border-ember/15 group-hover:shadow-[0_28px_50px_-30px_rgba(255,77,0,0.45)]">
       <div className="relative overflow-hidden aspect-[16/10]">
         <Photo
           src={s.image} alt={s.title}
@@ -37,6 +35,7 @@ export function ServiceCard({ s, details = false }: { s: Service; details?: bool
         <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ember">
           Zjistit více <ArrowRight className="w-4 h-4 transition-[translate] duration-300 group-hover:translate-x-1.5" />
         </span>
+      </div>
       </div>
     </Link>
   );

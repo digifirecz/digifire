@@ -75,16 +75,17 @@ export function ButtonLink({
   to, children, variant = "fire", className = "",
 }: { to: string; children: ReactNode; variant?: "fire" | "dark" | "light" | "outline" | "outlineDark"; className?: string }) {
   const styles = {
+    // Při najetí se mění jen pozadí/okraj, barva textu zůstává → nic neproblikne.
     fire: "bg-ember text-white hover:bg-[#e64500]",
     dark: "bg-ink text-white hover:bg-ember",
-    light: "bg-white text-ink hover:bg-ember hover:text-white",
-    outline: "border border-white/30 text-white hover:bg-white hover:text-ink",
-    outlineDark: "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white",
+    light: "bg-white text-ink hover:bg-sand",
+    outline: "border border-white/30 text-white hover:border-white hover:bg-white/10",
+    outlineDark: "border border-ink/20 text-ink hover:border-ink hover:bg-ink/[0.04]",
   }[variant];
   return (
-    <Link href={to} className={`group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-[15px] transition-colors ${styles} ${className}`}>
+    <Link href={to} className={`group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-semibold text-[15px] transition-colors duration-300 ease-out ${styles} ${className}`}>
       {children}
-      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+      <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
     </Link>
   );
 }

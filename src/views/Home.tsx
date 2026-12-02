@@ -56,7 +56,7 @@ function Hero() {
         aria-label="Pokračovat na Co děláme"
         onClick={(e) => { e.preventDefault(); document.getElementById("co-delame")?.scrollIntoView({ behavior: "smooth" }); }}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/25 text-white/80 flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
+        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/25 text-white/80 flex items-center justify-center hover:border-white hover:bg-white/10 hover:text-white transition-colors duration-300"
       >
         <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
           <ArrowDown className="w-5 h-5" />

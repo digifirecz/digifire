@@ -102,7 +102,7 @@ export function CtaPaths() {
                   <span className={`self-start rounded-full px-3.5 py-1 text-sm font-semibold ${fire ? "bg-ember/10 text-ember" : "bg-ink/5"}`}>{p.tag}</span>
                   <h3 className="mt-7 t-h3 sm:text-4xl">{p.title}</h3>
                   <p className="mt-3 t-lead flex-1 text-muted">{p.text}</p>
-                  <Link href={`/kontakt?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
+                  <Link href={`/kontakt?typ=${fire ? "start" : "posilit"}`} className={`mt-9 self-start inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold transition-colors duration-300 ease-out ${fire ? "bg-ember text-white hover:bg-ink" : "bg-ink text-white hover:bg-ember"}`}>
                     {p.cta} <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -128,7 +128,7 @@ export function CtaBand() {
       <Container>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 border-b border-white/10">
           <h2 className="t-h2">Máte projekt? <span className="text-ember">Pojďme to probrat.</span></h2>
-          <Link href="/kontakt" className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-white hover:text-ink transition-colors">
+          <Link href="/kontakt" className="group shrink-0 self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-ember text-white px-6 py-3.5 font-semibold hover:bg-[#e64500] transition-colors duration-300 ease-out">
             Zapálit projekt <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
