@@ -106,6 +106,15 @@ const cs = {
     note: "Tento text je vzorový. Před spuštěním ho nechte zkontrolovat.",
   },
   mascot: "Jiskra, maskot digifire",
+  cookies: {
+    title: "Cookies",
+    text: "S vaším souhlasem měříme návštěvnost přes Google Analytics, abychom věděli, co na webu funguje. Nic dalšího nesledujeme.",
+    more: "Více informací",
+    reject: "Odmítnout",
+    accept: "Přijmout",
+    settings: "Nastavení cookies",
+    privacy: "Cookies: web používá jen nezbytné technické úložiště. Pokud souhlasíte s měřením návštěvnosti, použijeme Google Analytics (Google Ireland Ltd.), který ukládá cookies _ga a _ga_* na dobu až 2 let. Souhlas můžete kdykoli změnit přes odkaz „Nastavení cookies“ v patičce webu.",
+  },
 };
 
 export type Strings = typeof cs;
@@ -215,6 +224,15 @@ const en: Strings = {
     note: "This text is a template. Have it reviewed before launch.",
   },
   mascot: "Spark, the digifire mascot",
+  cookies: {
+    title: "Cookies",
+    text: "With your consent, we measure traffic with Google Analytics so we know what works on the site. We don't track anything else.",
+    more: "More information",
+    reject: "Reject",
+    accept: "Accept",
+    settings: "Cookie settings",
+    privacy: "Cookies: the site only uses essential technical storage. If you consent to traffic measurement, we use Google Analytics (Google Ireland Ltd.), which stores the _ga and _ga_* cookies for up to 2 years. You can change your consent at any time via the “Cookie settings” link in the footer.",
+  },
 };
 
 export const strings = { cs, en };

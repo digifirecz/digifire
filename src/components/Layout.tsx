@@ -7,6 +7,7 @@ import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from
 import { Logo } from "./Logo";
 import { Container, Eyebrow, Reveal } from "./ui";
 import { SmoothScroll } from "./fx";
+import { CookieConsent, analyticsEnabled, openCookieSettings } from "./CookieConsent";
 import { useSite, useI18n } from "../lib/site";
 import { translatePath, type PageKey } from "../i18n";
 
@@ -193,7 +194,10 @@ function Footer({ flush }: { flush: boolean }) {
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/40">
           <span>© {new Date().getFullYear()} {company.legal}</span>
-          <Link href={path("privacy")} className="hover:text-white transition-colors">{t.footer.privacy}</Link>
+          <span className="flex gap-5">
+            {analyticsEnabled && <button onClick={openCookieSettings} className="hover:text-white transition-colors">{t.cookies.settings}</button>}
+            <Link href={path("privacy")} className="hover:text-white transition-colors">{t.footer.privacy}</Link>
+          </span>
         </div>
       </Container>
     </footer>
@@ -215,6 +219,7 @@ export function SiteLayout({ children, cta = "short" }: { children: ReactNode; c
       {cta === "full" && <CtaPaths />}
       {cta === "short" && <CtaBand />}
       <Footer flush={!!cta} />
+      <CookieConsent />
     </div>
   );
 }

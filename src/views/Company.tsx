@@ -5,6 +5,7 @@ import { Jiskra } from "../components/Jiskra";
 import { LogoMark } from "../components/Logo";
 import { values } from "../content";
 import { useSite, useI18n } from "../lib/site";
+import { analyticsEnabled } from "../components/CookieConsent";
 
 export function AboutPage() {
   return (
@@ -83,7 +84,7 @@ export function NotFoundPage() {
 
 export function PrivacyPage() {
   const { company } = useSite();
-  const { t: { privacy: t } } = useI18n();
+  const { t: { privacy: t, cookies } } = useI18n();
   return (
     <SiteLayout cta={false}>
       <PageHero eyebrow={t.eyebrow} title={t.title} />
@@ -92,6 +93,7 @@ export function PrivacyPage() {
           <p>{t.p1(company.legal)}</p>
           <p>{t.p2}</p>
           <p>{t.p3[0]}<a className="text-ember underline" href={`mailto:${company.email}`}>{company.email}</a>{t.p3[1]}</p>
+          {analyticsEnabled && <p id="cookies">{cookies.privacy}</p>}
           <p className="text-sm">{t.note}</p>
         </Container>
       </section>
