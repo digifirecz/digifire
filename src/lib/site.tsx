@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { supabase, supabaseReady } from "./supabase";
 import * as content from "../content";
 import type { Reference } from "../content";
 
@@ -25,27 +24,26 @@ const fallback: SiteData = {
 
 const SiteContext = createContext<SiteData>(fallback);
 
-async function load<T>(table: string): Promise<T[] | null> {
-  if (!supabaseReady) return null;
-  const { data, error } = await supabase.from(table).select("*").order("position", { ascending: true });
-  if (error || !data || data.length === 0) return null; // bez připojení nebo prázdné → výchozí obsah
-  return data as T[];
-}
+const hasDb = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 /** Načte obsah spravovaný v administraci. Co v databázi chybí, doplní výchozí obsah z content.ts. */
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<SiteData>(fallback);
   useEffect(() => {
     (async () => {
-      const contactQuery = supabaseReady
-        ? supabase.from("site_settings").select("data").eq("key", "contact").maybeSingle().then((r) => r.data?.data ?? {})
-        : Promise.resolve({});
+      if (!hasDb) return;
+      // Databázová knihovna se stáhne až po zobrazení stránky (nezdržuje první vykreslení).
+      const { supabase } = await import("./supabase");
+      const load = async <T,>(table: string): Promise<T[] | null> => {
+        const { data, error } = await supabase.from(table).select("*").order("position", { ascending: true });
+        return error || !data || data.length === 0 ? null : (data as T[]); // prázdné → výchozí obsah
+      };
       const [references, testimonials, clients, faq, contact] = await Promise.all([
         load<Reference>("portfolio"),
         load<Testimonial>("testimonials"),
         load<ClientLogo>("client_logos"),
         load<Faq>("faq"),
-        contactQuery,
+        supabase.from("site_settings").select("data").eq("key", "contact").maybeSingle().then((r) => r.data?.data ?? {}),
       ]);
       const c = (contact || {}) as Record<string, string>;
       const pick = (v?: string) => (v && v.trim() ? v.trim() : undefined);

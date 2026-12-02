@@ -34,14 +34,14 @@ function Hero() {
       <Container className="relative pt-40 sm:pt-48 pb-24 sm:pb-32">
         <div className="max-w-4xl">
           <h1 className="t-display">
-            <SplitReveal text="Zapalujeme" delay={0.1} wordClass={() => "text-ember"} />
+            <SplitReveal text="Zapalujeme" delay={0} wordClass={() => "text-ember"} />
             <br />
-            <SplitReveal text="digitální projekty." delay={0.25} />
+            <SplitReveal text="digitální projekty." delay={0.08} />
           </h1>
-          <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-8 t-lead text-white/70 max-w-xl">
+          <motion.p initial={{ y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.5 }} className="mt-8 t-lead text-white/70 max-w-xl">
             Rozjedeme nový projekt od nuly, nebo <Squiggle>posílíme ten</Squiggle>, který už běží. Weby, sítě, reklama, design i data.
           </motion.p>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }} className="mt-10 flex flex-wrap items-center gap-3">
+          <motion.div initial={{ y: 10 }} animate={{ y: 0 }} transition={{ duration: 0.5 }} className="mt-10 flex flex-wrap items-center gap-3">
             <ButtonLink to="/kontakt" variant="fire">Zapálit projekt</ButtonLink>
             <ButtonLink to="/sluzby" variant="outline">Co děláme</ButtonLink>
           </motion.div>
@@ -54,7 +54,7 @@ function Hero() {
         href="#co-delame"
         aria-label="Pokračovat na Co děláme"
         onClick={(e) => { e.preventDefault(); document.getElementById("co-delame")?.scrollIntoView({ behavior: "smooth" }); }}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full border border-white/25 text-white/80 flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
       >
         <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}>
