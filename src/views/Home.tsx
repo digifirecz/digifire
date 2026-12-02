@@ -1,5 +1,6 @@
 "use client";
 import { ToolIcon } from "../components/ToolIcon";
+import { HeroMark } from "../components/HeroMark";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -33,7 +34,11 @@ function Hero() {
       <div className="absolute -bottom-56 -left-40 w-[520px] h-[520px] rounded-full bg-ember/10 blur-[140px] pointer-events-none" />
 
       <Container className="relative pt-40 sm:pt-48 pb-24 sm:pb-32">
-        <div className="max-w-4xl">
+        {/* Vpravo velká zápalka z loga se štítky služeb (jen na větších obrazovkách) */}
+        <div className="hidden lg:block absolute right-8 top-1/2 -translate-y-[42%] w-[300px] xl:w-[400px]">
+          <HeroMark />
+        </div>
+        <div className="relative max-w-4xl">
           <h1 className="t-display">
             <SplitReveal text="Zapalujeme" delay={0} wordClass={() => "text-ember"} />
             <br />

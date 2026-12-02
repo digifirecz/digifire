@@ -103,12 +103,28 @@
   100% { transform: scale(1.1); }
 }
 
+/* úvodní zápalka: obrys se dokreslí, plamen plápolá, štítky se vznášejí */
+@keyframes hero-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.hero-draw > * { animation: hero-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both; }
+.hero-draw > .hero-draw-inner { animation-delay: 0.35s; }
+@keyframes hero-flame {
+  0%, 100% { transform: scale(1, 1); }
+  25% { transform: scale(0.94, 1.08); }
+  50% { transform: scale(1.04, 0.95); }
+  75% { transform: scale(0.97, 1.05); }
+}
+.hero-flame { transform-origin: 0px 0px; animation: hero-flame 1.8s ease-in-out infinite; }
+@keyframes hero-glow { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+.hero-glow { animation: hero-glow 3.6s ease-in-out infinite; }
+@keyframes hero-chip { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.hero-chip { animation: hero-chip 5s ease-in-out infinite; }
+
 /* jen posun (bez průhlednosti) → obsah je vidět od prvního vykreslení */
 @keyframes hero-rise { from { transform: translateY(12px); } to { transform: none; } }
 .hero-in, .hero-rise { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-full, .split-word, .hero-in, .hero-rise { animation: none; }
+  .animate-marquee, .animate-marquee-full, .split-word, .hero-in, .hero-rise, .hero-draw > *, .hero-flame, .hero-glow, .hero-chip { animation: none; }
 }
 
 .serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
