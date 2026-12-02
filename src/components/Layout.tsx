@@ -167,7 +167,7 @@ function Footer({ flush }: { flush: boolean }) {
     { I: Facebook, label: "Facebook", href: company.social.facebook },
     { I: Instagram, label: "Instagram", href: company.social.instagram },
     { I: Linkedin, label: "LinkedIn", href: company.social.linkedin },
-  ];
+  ].filter((x) => x.href);
   return (
     <footer className={`bg-ink text-white pb-8 ${flush ? "pt-6" : "pt-16"}`}>
       <Container>

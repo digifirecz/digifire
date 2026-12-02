@@ -28,10 +28,11 @@ export const company = {
   city: "Brno",
   address: "Brno", // TODO: doplňte ulici, např. "Ulice 123, 602 00 Brno"
   area: "Online po celé ČR",
+  // Prázdný odkaz = ikona se na webu nezobrazí (dokud profil nevznikne).
   social: {
-    facebook: "https://www.facebook.com/", // TODO: odkaz na profil
-    instagram: "https://www.instagram.com/", // TODO
-    linkedin: "https://www.linkedin.com/", // TODO
+    facebook: "",
+    instagram: "https://www.instagram.com/digifirecz/",
+    linkedin: "",
   },
 };
 

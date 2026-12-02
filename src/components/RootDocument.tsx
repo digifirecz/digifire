@@ -48,6 +48,10 @@ function jsonLd(locale: Locale) {
         address: { "@type": "PostalAddress", addressLocality: "Brno", addressCountry: "CZ" },
         areaServed: { "@type": "Country", name: locale === "en" ? "Czech Republic" : "Česká republika" },
         knowsLanguage: ["cs", "en"],
+        // Profily na sítích → Google je propojí s firmou
+        sameAs: Object.values(c.company.social).filter(Boolean),
+        email: c.company.email,
+        telephone: c.company.phone.replace(/\s/g, ""),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: locale === "en" ? "digifire services" : "Služby digifire",
