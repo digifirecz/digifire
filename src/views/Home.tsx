@@ -95,9 +95,9 @@ function Services() {
           <SectionHead eyebrow={t.home.whatWeDo} title={t.home.servicesTitle} text={t.home.servicesText} />
           <Reveal className="shrink-0"><ButtonLink to={path("services")} variant="outlineDark">{t.home.allServices}</ButtonLink></Reveal>
         </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {c.services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 4) * 0.06}>
+            <Reveal key={s.slug} delay={(i % 3) * 0.06}>
               <ServiceCard s={s} />
             </Reveal>
           ))}

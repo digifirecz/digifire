@@ -5,7 +5,7 @@ export type IconName =
   | "Megaphone" | "Globe" | "Smartphone" | "PenTool" | "Target" | "Shirt" | "BarChart"
   | "Compass" | "Rocket" | "Flame" | "Handshake"
   | "MousePointerClick" | "Zap" | "ShieldCheck" | "LayoutGrid" | "TrendingUp"
-  | "Workflow" | "LifeBuoy";
+  | "Workflow" | "LifeBuoy" | "RefreshCw";
 
 export interface Service {
   slug: string;
@@ -76,6 +76,21 @@ export const services: Service[] = [
     ],
     outcomes: ["Rychlé ověření nápadu", "Méně ruční práce", "Systém, který roste s vámi"],
     stack: ["React", "Vue", "Next.js", "PHP", "JavaScript", "Webové aplikace", "iOS", "Android", "Figma"],
+  },
+  {
+    slug: "modernizace-a-redesign",
+    icon: "RefreshCw",
+    title: "Modernizace a redesign",
+    short: "Starý web nebo aplikaci převedeme na moderní technologie i vzhled.",
+    intro: "Zastaralý web, pomalá aplikace nebo systém, do kterého se bojíte sáhnout? Převedeme ho na moderní technologie, osvěžíme design a zachováme to, co funguje, včetně pozic v Googlu.",
+    deliverables: [
+      { title: "Audit a plán", text: "Projdeme kód, rychlost, bezpečnost i SEO a navrhneme, co přepsat a co zachovat." },
+      { title: "Přepis na moderní technologie", text: "Starý kód převedeme na současné technologie, aby byl rychlý, bezpečný a dal se snadno rozvíjet." },
+      { title: "Redesign", text: "Nový moderní vzhled a pohodlné ovládání na mobilu i počítači, v duchu vaší značky." },
+      { title: "Bezpečný přechod", text: "Přesuneme obsah i data, nastavíme přesměrování a ohlídáme, abyste nepřišli o návštěvníky ani pozice v Googlu." },
+    ],
+    outcomes: ["Rychlejší a bezpečnější web", "Moderní vzhled, který prodává", "Snadnější správa a další rozvoj"],
+    stack: ["Next.js", "React", "Vue", "PHP", "WordPress", "Figma", "Vercel"],
   },
   {
     slug: "integrace-a-ai",
@@ -203,7 +218,7 @@ export const story = [
 /** Pruh s čísly pod úvodem. Jen pravdivé údaje; až budou projekty, přidejte např. { value: "12", unit: "", label: "dokončených projektů" }. */
 export const stats = [
   { value: "4", unit: "+", label: "roky praxe v IT" },
-  { value: "8", unit: "", label: "oblastí digitálu" },
+  { value: "9", unit: "", label: "oblastí digitálu" },
   { value: "24", unit: " h", label: "na odpověď" },
   { value: "0", unit: " Kč", label: "za úvodní konzultaci" },
 ];

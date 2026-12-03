@@ -64,6 +64,7 @@ const cs = {
     phone: "Telefon",
     placeTitle: "Agentura v Brně",
     placeText: "Online schůzky po celé ČR",
+    mapTitle: "Mapa České republiky s vyznačeným Brnem",
     next: "Co bude dál",
     steps: [
       { title: "Do 24 hodin se ozveme", text: "E-mailem nebo telefonem, jak vám to vyhovuje." },
@@ -182,6 +183,7 @@ const en: Strings = {
     phone: "Phone",
     placeTitle: "Agency in Brno",
     placeText: "Online meetings across the Czech Republic",
+    mapTitle: "Map of the Czech Republic with Brno highlighted",
     next: "What happens next",
     steps: [
       { title: "We'll reply within 24 hours", text: "By email or phone, whichever suits you." },

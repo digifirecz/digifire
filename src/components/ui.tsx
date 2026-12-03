@@ -4,10 +4,10 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ImageIcon } from "lucide-react";
-import { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy } from "lucide-react";
+import { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy, RefreshCw } from "lucide-react";
 import type { IconName } from "../content";
 
-const icons = { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart: BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy };
+const icons = { Megaphone, Globe, Smartphone, PenTool, Target, Shirt, BarChart: BarChart3, Compass, Rocket, Flame, Handshake, MousePointerClick, Zap, ShieldCheck, LayoutGrid, TrendingUp, Workflow, LifeBuoy, RefreshCw };
 
 export function Icon({ name, className = "w-6 h-6" }: { name: IconName; className?: string }) {
   const C = icons[name];

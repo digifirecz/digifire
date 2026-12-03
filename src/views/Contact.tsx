@@ -7,6 +7,7 @@ import { SiteLayout } from "../components/Layout";
 import { Container, Squiggle, PageHero } from "../components/ui";
 import { Jiskra } from "../components/Jiskra";
 import { Faq } from "../components/Faq";
+import { CzMap } from "../components/CzMap";
 import { useSite, useI18n } from "../lib/site";
 
 const field = "w-full rounded-xl bg-paper border border-ink/10 px-4 py-3.5 text-[15px] outline-none placeholder:text-ink/35 focus:bg-white focus:border-ember focus:ring-4 focus:ring-ember/10 transition";
@@ -93,6 +94,8 @@ export default function ContactPage() {
                 <span><span className="block text-sm text-muted">{t.placeTitle}</span><span className="font-semibold">{t.placeText}</span></span>
               </div>
             </div>
+
+            <CzMap className="mt-10" />
 
             <div className="mt-12 pt-8 border-t border-ink/10">
               <div className="text-sm font-semibold">{t.next}</div>

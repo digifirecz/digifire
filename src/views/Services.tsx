@@ -16,9 +16,9 @@ export function ServicesPage() {
         text={t.services.text}
       />
       <section className="py-16 sm:py-24 bg-white">
-        <Container className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <Container className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {c.services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 4) * 0.06}><ServiceCard s={s} details /></Reveal>
+            <Reveal key={s.slug} delay={(i % 3) * 0.06}><ServiceCard s={s} details /></Reveal>
           ))}
         </Container>
       </section>

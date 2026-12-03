@@ -47,6 +47,21 @@ export const services: Service[] = [
     stack: ["React", "Vue", "Next.js", "PHP", "JavaScript", "Web apps", "iOS", "Android", "Figma"],
   },
   {
+    slug: "modernization-and-redesign",
+    icon: "RefreshCw",
+    title: "Modernization & redesign",
+    short: "We move your old website or app to modern technology and a modern look.",
+    intro: "An outdated website, a slow app or a system you're afraid to touch? We move it to modern technology, refresh the design and keep what works, including your Google rankings.",
+    deliverables: [
+      { title: "Audit and plan", text: "We review the code, speed, security and SEO and propose what to rewrite and what to keep." },
+      { title: "Rewrite on modern tech", text: "We move old code to current technology, so it's fast, secure and easy to develop further." },
+      { title: "Redesign", text: "A fresh, modern look and comfortable use on mobile and desktop, true to your brand." },
+      { title: "Safe migration", text: "We move content and data, set up redirects and make sure you don't lose visitors or Google rankings." },
+    ],
+    outcomes: ["A faster, more secure website", "A modern look that sells", "Easier management and further growth"],
+    stack: ["Next.js", "React", "Vue", "PHP", "WordPress", "Figma", "Vercel"],
+  },
+  {
     slug: "integrations-and-ai",
     image: "/img/sluzby/integrace-a-ai.jpg",
     icon: "Workflow",
@@ -161,7 +176,7 @@ export const paths = [
 
 export const stats = [
   { value: "4", unit: "+", label: "years of IT experience" },
-  { value: "8", unit: "", label: "areas of digital" },
+  { value: "9", unit: "", label: "areas of digital" },
   { value: "24", unit: " h", label: "response time" },
   { value: "0", unit: " CZK", label: "for the first consultation" },
 ];

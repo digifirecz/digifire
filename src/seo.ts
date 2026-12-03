@@ -21,7 +21,7 @@ export const pages: Record<string, PageMeta> = {
   },
   "/sluzby": {
     title: `Služby — weby, aplikace, marketing a design | ${BRAND}`,
-    description: "Weby a e-shopy, aplikace na míru, API a AI automatizace, sociální sítě, online marketing, design, reporty a správa. Vybereme, co vám pomůže nejvíc.",
+    description: "Weby a e-shopy, aplikace na míru, modernizace starých webů, API a AI automatizace, sociální sítě, online marketing, design, reporty a správa. Vybereme, co vám pomůže nejvíc.",
   },
   "/portfolio": {
     title: `Portfolio a reference | ${BRAND}`,
@@ -46,7 +46,7 @@ export const pages: Record<string, PageMeta> = {
   },
   "/en/services": {
     title: `Services — websites, apps, marketing and design | ${BRAND}`,
-    description: "Websites and e-shops, custom apps, API and AI automation, social media, online marketing, design, reporting and maintenance. We'll choose what helps you most.",
+    description: "Websites and e-shops, custom apps, modernization of legacy sites, API and AI automation, social media, online marketing, design, reporting and maintenance. We'll choose what helps you most.",
   },
   "/en/portfolio": {
     title: `Portfolio and references | ${BRAND}`,
