@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { Container, Eyebrow, Reveal } from "./ui";
-import { SmoothScroll } from "./fx";
+import { SmoothScroll, rememberScrollFor } from "./fx";
 import { CookieConsent, analyticsEnabled, openCookieSettings } from "./CookieConsent";
 import { useSite, useI18n } from "../lib/site";
 import { usePhone, PHONE_PLACEHOLDER } from "../lib/phone";
@@ -30,7 +30,8 @@ function LangSwitch({ onDark }: { onDark: boolean }) {
     e.preventDefault();
     if (l === shown) return;
     setShown(l);
-    setTimeout(() => router.push(translatePath(pathname, l), { scroll: false }), 280);
+    const to = translatePath(pathname, l);
+    setTimeout(() => { rememberScrollFor(to); router.push(to, { scroll: false }); }, 280);
   };
   const ease = "duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
   const idle = onDark ? "text-white/60 hover:text-white" : "text-ink/50 hover:text-ink";

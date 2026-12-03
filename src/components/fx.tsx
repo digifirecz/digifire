@@ -7,6 +7,12 @@ import { motion, useInView, useMotionValue, useSpring, animate } from "motion/re
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = () => typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
 
+const SCROLL_KEY = "liftdigi-lang-scroll";
+/** Zapamatuje aktuální pozici pro stránku, na kterou se přechází (přepnutí jazyka). */
+export function rememberScrollFor(path: string) {
+  try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ path, y: window.scrollY, at: Date.now() })); } catch { /* nic */ }
+}
+
 /** Plynulé scrollování (Lenis). */
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -21,9 +27,17 @@ export function SmoothScroll() {
     id = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(id); lenis.destroy(); };
   }, []);
+  // Na novou stránku nahoru. Při přepnutí jazyka ale zůstat na místě, kde člověk byl
+  // (pozici uloží přepínač jazyků, viz rememberScrollFor; funguje i když se stránka načte celá znovu).
   useEffect(() => {
-    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
+    let y = 0;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || "null");
+      sessionStorage.removeItem(SCROLL_KEY);
+      if (saved && saved.path === pathname && Date.now() - saved.at < 10000) y = saved.y;
+    } catch { /* bez úložiště prostě nahoru */ }
+    if (lenisRef.current) lenisRef.current.scrollTo(y, { immediate: true });
+    else window.scrollTo(0, y);
   }, [pathname]);
   return null;
 }
