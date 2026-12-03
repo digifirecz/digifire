@@ -186,7 +186,7 @@ const en: Strings = {
     email: "Email",
     phone: "Phone",
     placeTitle: "Agency in Brno",
-    placeText: "Online meetings across the Czech Republic",
+    placeText: "Online meetings, wherever you are",
     mapTitle: "Map of the Czech Republic with Brno highlighted",
     next: "What happens next",
     steps: [

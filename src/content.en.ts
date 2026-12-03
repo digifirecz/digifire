@@ -8,7 +8,7 @@ export type { IconName, Service, Reference } from "./content";
 export const company = {
   ...cs.company,
   tagline: "Lifting digital projects higher",
-  area: "Online across the Czech Republic",
+  area: "Remote, working with clients worldwide",
 };
 
 export const images = cs.images;

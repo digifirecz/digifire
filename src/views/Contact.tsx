@@ -8,6 +8,9 @@ import { Container, Squiggle, PageHero } from "../components/ui";
 import { Jiskra } from "../components/Jiskra";
 import { Faq } from "../components/Faq";
 import { CzMap } from "../components/CzMap";
+import dynamic from "next/dynamic";
+// Mapa Evropy jen pro anglickou verzi (data se stahují jen tam)
+const EuMap = dynamic(() => import("../components/EuMap").then((m) => m.EuMap));
 import { useSite, useI18n } from "../lib/site";
 import { usePhone, PHONE_PLACEHOLDER } from "../lib/phone";
 
@@ -97,7 +100,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <CzMap className="mt-10" />
+            {locale === "en" ? <EuMap className="mt-10" /> : <CzMap className="mt-10" />}
 
             <div className="mt-12 pt-8 border-t border-ink/10">
               <div className="text-sm font-semibold">{t.next}</div>
