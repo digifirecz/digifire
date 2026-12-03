@@ -1,4 +1,4 @@
-// Obsah webu digifire. Texty upravujte zde.
+// Obsah webu liftdigi. Texty upravujte zde.
 // Hodnoty označené TODO doplňte skutečnými údaji.
 
 export type IconName =
@@ -20,10 +20,10 @@ export interface Service {
 }
 
 export const company = {
-  name: "digifire",
-  legal: "digifire", // TODO: obchodní jméno / IČO
-  tagline: "Zapalujeme digitální projekty",
-  email: "info@digifire.cz",
+  name: "liftdigi",
+  legal: "liftdigi", // TODO: obchodní jméno / IČO
+  tagline: "Posouváme digitální projekty výš",
+  email: "info@liftdigi.cz",
   phone: "+420 731 373 763",
   city: "Brno",
   address: "Brno", // TODO: doplňte ulici, např. "Ulice 123, 602 00 Brno"
@@ -245,7 +245,7 @@ export const clients: { name: string; logo?: string }[] = [];
  * Příklad:
  * { kind: "ukázka", client: "Kavárna U Mostu", category: "Web a sociální sítě",
  *   title: "Web, který plní stoly", text: "Návrh webu s rezervacemi a vizuálem pro Instagram.",
- *   image: "/img/reference/kavarna.jpg", url: "https://demo.digifire.cz/kavarna",
+ *   image: "/img/reference/kavarna.jpg", url: "https://demo.liftdigi.cz/kavarna",
  *   did: ["Návrh webu", "Rezervační systém", "Šablony pro Instagram"], result: "Rezervace online 24/7" }
  */
 export type Reference = {

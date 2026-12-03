@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Technická adresa Vercelu nemá konkurovat hlavní doméně ve vyhledávání.
-      { source: "/:path*", has: [{ type: "host", value: "digifire-three.vercel.app" }], destination: "https://www.digifire.cz/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "digifire-three.vercel.app" }], destination: "https://www.liftdigi.cz/:path*", permanent: true },
+      // Původní značka digifire → nová doména liftdigi (Google tak převede vše, co web získal).
+      { source: "/:path*", has: [{ type: "host", value: "www.digifire.cz" }], destination: "https://www.liftdigi.cz/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "digifire.cz" }], destination: "https://www.liftdigi.cz/:path*", permanent: true },
       { source: "/o-nas", destination: "/", permanent: true },
       { source: "/reference", destination: "/portfolio", permanent: true },
       // Interní adresy (/cs/…, /en/sluzby…) nemají být vidět → přesměrovat na veřejné (žádný duplicitní obsah).

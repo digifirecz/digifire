@@ -178,7 +178,7 @@ export const sections: Section[] = [
 export const contactFields: Field[] = [
   { key: "email", label: "E-mail", type: "text" },
   { key: "phone", label: "Telefon", type: "text" },
-  { key: "legal", label: "Obchodní jméno / IČO", type: "text", placeholder: "digifire · IČO 12345678" },
+  { key: "legal", label: "Obchodní jméno / IČO", type: "text", placeholder: "liftdigi · IČO 12345678" },
   { key: "address", label: "Adresa", type: "text", placeholder: "Ulice 1, 602 00 Brno" },
   { key: "area", label: "Působnost", type: "text", placeholder: "Online po celé ČR" },
   { key: "facebook", label: "Facebook", type: "url" },

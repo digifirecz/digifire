@@ -3,12 +3,12 @@ import { services } from "./content";
 import { services as servicesEn } from "./content.en";
 import { localeOf, translatePath } from "./i18n";
 
-export const SITE = "https://www.digifire.cz";
-const BRAND = "digifire";
+export const SITE = "https://www.liftdigi.cz";
+const BRAND = "liftdigi";
 
 const OG = {
-  cs: { url: "/opengraph-image", width: 1200, height: 630, alt: "digifire — Zapalujeme digitální projekty" },
-  en: { url: "/en/og-image.png", width: 1200, height: 630, alt: "digifire — Igniting digital projects" },
+  cs: { url: "/opengraph-image", width: 1200, height: 630, alt: "liftdigi — Posouváme digitální projekty výš" },
+  en: { url: "/en/og-image.png", width: 1200, height: 630, alt: "liftdigi — Lifting digital projects higher" },
 };
 
 export interface PageMeta { title: string; description: string }
@@ -16,7 +16,7 @@ export interface PageMeta { title: string; description: string }
 /** Titulky a popisy stránek pro Google a sdílení na sítích (česky i anglicky). */
 export const pages: Record<string, PageMeta> = {
   "/": {
-    title: `${BRAND} — Zapalujeme digitální projekty`,
+    title: `${BRAND} — Posouváme digitální projekty výš`,
     description: "Digitální agentura z Brna. Weby a e-shopy, aplikace, sociální sítě, online reklama, design i reporty z dat. Na míru, s měřitelnými výsledky, po celé ČR.",
   },
   "/sluzby": {
@@ -25,7 +25,7 @@ export const pages: Record<string, PageMeta> = {
   },
   "/portfolio": {
     title: `Portfolio a reference | ${BRAND}`,
-    description: "Ukázky projektů a reference klientů: weby, e-shopy, aplikace, kampaně a design od digifire.",
+    description: "Ukázky projektů a reference klientů: weby, e-shopy, aplikace, kampaně a design od liftdigi.",
   },
   "/kontakt": {
     title: `Kontakt — nezávazná konzultace zdarma | ${BRAND}`,
@@ -33,7 +33,7 @@ export const pages: Record<string, PageMeta> = {
   },
   "/ochrana-osobnich-udaju": {
     title: `Ochrana osobních údajů | ${BRAND}`,
-    description: "Jak digifire zpracovává osobní údaje z kontaktního formuláře.",
+    description: "Jak liftdigi zpracovává osobní údaje z kontaktního formuláře.",
   },
   ...Object.fromEntries(services.map((s) => [`/sluzby/${s.slug}`, {
     title: `${s.title} | ${BRAND}`,
@@ -41,7 +41,7 @@ export const pages: Record<string, PageMeta> = {
   }])),
 
   "/en": {
-    title: `${BRAND} — Igniting digital projects`,
+    title: `${BRAND} — Lifting digital projects higher`,
     description: "Digital agency from Brno, Czech Republic. Websites and e-shops, apps, social media, online advertising, design and data reporting. Tailored, with measurable results.",
   },
   "/en/services": {
@@ -50,7 +50,7 @@ export const pages: Record<string, PageMeta> = {
   },
   "/en/portfolio": {
     title: `Portfolio and references | ${BRAND}`,
-    description: "Project showcases and client references: websites, e-shops, apps, campaigns and design by digifire.",
+    description: "Project showcases and client references: websites, e-shops, apps, campaigns and design by liftdigi.",
   },
   "/en/contact": {
     title: `Contact — free initial consultation | ${BRAND}`,
@@ -58,7 +58,7 @@ export const pages: Record<string, PageMeta> = {
   },
   "/en/privacy": {
     title: `Privacy policy | ${BRAND}`,
-    description: "How digifire processes personal data from the contact form.",
+    description: "How liftdigi processes personal data from the contact form.",
   },
   ...Object.fromEntries(servicesEn.map((s) => [`/en/services/${s.slug}`, {
     title: `${s.title} | ${BRAND}`,

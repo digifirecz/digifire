@@ -22,10 +22,10 @@ export function AboutPage() {
             <div className="rounded-[28px] bg-sand aspect-[4/5] flex items-center justify-center">
               <Jiskra mood="wave" className="w-2/3" />
             </div>
-            <Note className="absolute -bottom-5 right-6 rotate-2 text-3xl">zapálíme to 🔥</Note>
+            <Note className="absolute -bottom-5 right-6 rotate-2 text-3xl">posuneme to 🚀</Note>
           </Reveal>
           <div className="space-y-6 text-lg text-muted leading-relaxed">
-            <Reveal><p className="font-display text-2xl sm:text-3xl text-ink leading-snug tracking-[-0.02em]">Proč „digifire“? Protože chceme, aby váš projekt hořel. V dobrém slova smyslu.</p></Reveal>
+            <Reveal><p className="font-display text-2xl sm:text-3xl text-ink leading-snug tracking-[-0.02em]">Proč „liftdigi“? Protože chceme váš projekt posunout výš.</p></Reveal>
             <Reveal><p>Mnoho firem má skvělý produkt, ale zastaralý web, spící sítě a reklamu, která nic nepřináší. Chybí jiskra a někdo, kdo to dá dohromady.</p></Reveal>
             <Reveal><p>To je naše práce. Místo grafika, programátora, marketéra a tiskárny máte jeden kontakt, který vše zařídí a ohlídá.</p></Reveal>
             <Reveal><ButtonLink to="/kontakt" variant="dark">Pojďme to probrat</ButtonLink></Reveal>
@@ -58,8 +58,8 @@ export function AboutPage() {
             <div className="mt-6 w-40 h-40 rounded-3xl bg-ink flex items-center justify-center"><LogoMark className="w-28 h-28" /></div>
           </Reveal>
           <Reveal delay={0.08} className="text-lg text-muted leading-relaxed space-y-5">
-            <p className="font-display text-2xl text-ink leading-snug tracking-[-0.02em]">Šipka, kterou zezadu pohání plamen.</p>
-            <p>Plamen nehoří na špičce, ale vzadu, a tlačí šipku vzhůru. My jsme palivo, růst patří vám.</p>
+            <p className="font-display text-2xl text-ink leading-snug tracking-[-0.02em]">Šipka poháněná raketovým motorem.</p>
+            <p>Motor je vzadu a tlačí šipku vzhůru. My jsme pohon, růst patří vám.</p>
           </Reveal>
         </Container>
       </section>

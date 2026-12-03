@@ -5,8 +5,8 @@ import { MARK, WORD_PATH, WORD_VIEWBOX } from "@/components/logoData";
 import type { Locale } from "@/i18n";
 
 const TEXT = {
-  cs: { a: "Zapalujeme", b: "digitální projekty", sub: "Weby · aplikace · sociální sítě · reklama · design · data" },
-  en: { a: "Igniting", b: "digital projects", sub: "Websites · apps · social media · ads · design · data" },
+  cs: { a: "Posouváme", b: "digitální projekty výš", sub: "Weby · aplikace · sociální sítě · reklama · design · data" },
+  en: { a: "Lifting", b: "digital projects higher", sub: "Websites · apps · social media · ads · design · data" },
 };
 
 // Náhledový obrázek při sdílení odkazu (Facebook, LinkedIn, WhatsApp, Slack…)

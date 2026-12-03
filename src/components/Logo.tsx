@@ -1,8 +1,8 @@
 import { MARK, WORD_PATH, WORD_VIEWBOX } from "./logoData";
 
 /**
- * Symbol digifire — „Raketová zápalka“: šipka růstu, kterou zezadu pohání plamen.
- * Příběh: přijdeme, zapálíme a váš projekt letí vzhůru. My jsme palivo.
+ * Symbol liftdigi — šipka růstu poháněná raketovým motorem.
+ * Příběh: my jsme pohon vzadu, váš projekt letí vzhůru. Růst patří vám.
  */
 export function LogoMark({
   className = "w-9 h-9",
@@ -19,8 +19,8 @@ export function LogoMark({
   );
 }
 
-/** Nápis digifire (Space Grotesk Bold převedený na křivky). */
-export function Wordmark({ className = "h-6 w-auto", gradient = false, title = "digifire" }: { className?: string; gradient?: boolean; title?: string }) {
+/** Nápis liftdigi (Space Grotesk Bold převedený na křivky). */
+export function Wordmark({ className = "h-6 w-auto", gradient = false, title = "liftdigi" }: { className?: string; gradient?: boolean; title?: string }) {
   const vb = WORD_VIEWBOX.split(" ").map(Number);
   // Rámeček jen od vrchu písmen po účaří (bez dotahu „g“) → nápis sedí opticky na střed vedle ikony.
   const box = `${vb[0]} ${vb[1]} ${vb[2]} ${-vb[1]}`;

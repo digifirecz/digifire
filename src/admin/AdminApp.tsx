@@ -40,7 +40,7 @@ export function LoginPage({ session }: { session: Session | null }) {
       <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-ember/20 blur-[140px] pointer-events-none" />
       <div className="relative w-full max-w-sm rounded-[28px] bg-white text-ink p-10 text-center">
         <div className="flex justify-center"><Logo dark /></div>
-        <h1 className="mt-6 font-display text-2xl font-bold">digifire Hub</h1>
+        <h1 className="mt-6 font-display text-2xl font-bold">liftdigi Hub</h1>
         {state === "sent" ? (
           <div className="mt-6">
             <MailCheck className="w-10 h-10 text-ember mx-auto" />
@@ -97,7 +97,7 @@ function Layout({ email, children }: { email: string; children: ReactNode }) {
       <div className="flex-1 min-w-0">
         <header className="lg:hidden sticky top-0 z-30 bg-paper/90 backdrop-blur border-b border-ink/10 px-4 h-14 flex items-center justify-between">
           <button onClick={() => setOpen(true)} className="p-2 -ml-2"><Menu className="w-5 h-5" /></button>
-          <span className="font-display font-bold">digifire Hub</span><span className="w-9" />
+          <span className="font-display font-bold">liftdigi Hub</span><span className="w-9" />
         </header>
         <main className="p-5 sm:p-8 lg:p-10 max-w-6xl">{children}</main>
       </div>

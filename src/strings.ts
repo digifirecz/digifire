@@ -2,9 +2,9 @@
 // Obsah služeb, kroků a FAQ je v content.ts / content.en.ts.
 
 const cs = {
-  nav: { services: "Co děláme", portfolio: "Portfolio", contact: "Kontakt", home: "digifire — domů", menu: "Menu", language: "Jazyk" },
+  nav: { services: "Co děláme", portfolio: "Portfolio", contact: "Kontakt", home: "liftdigi — domů", menu: "Menu", language: "Jazyk" },
   cta: {
-    ignite: "Zapálit projekt",
+    ignite: "Rozjet projekt",
     pathsEyebrow: "Pojďme se spojit",
     pathsTitle: "S čím přicházíte?",
     unsure: "Nevíte, kam se zařadit?",
@@ -14,7 +14,7 @@ const cs = {
   },
   footer: { privacy: "Ochrana osobních údajů" },
   home: {
-    h1: ["Zapalujeme", "digitální projekty"],
+    h1: ["Posouváme", "digitální projekty výš"],
     lead: ["Rozjedeme nový projekt od nuly, nebo ", "posílíme ten", ", který už běží. Vytvoříme řešení na míru s měřitelnými výsledky."],
     whatWeDo: "Co děláme",
     scrollDown: "Pokračovat na Co děláme",
@@ -27,7 +27,7 @@ const cs = {
     viewPortfolio: "Prohlédnout portfolio",
     processEyebrow: "Jak pracujeme",
     processTitle: "Čtyři kroky k růstu",
-    refsTitle: ["Projekty, které ", "hoří"],
+    refsTitle: ["Projekty, které ", "letí"],
     fullPortfolio: "Celé portfolio",
     reviewsEyebrow: "Recenze",
     reviewsTitle: "Co říkají klienti",
@@ -37,7 +37,7 @@ const cs = {
   card: { more: "Zjistit více" },
   services: {
     eyebrow: "Co děláme",
-    title: ["Co všechno umíme ", "zapálit"],
+    title: ["Co všechno umíme ", "posunout"],
     text: "Každé řešení stavíme na míru. Společně vybereme, co vám pomůže nejvíc: jednu službu, nebo všechno najednou.",
     enquire: "Nezávazně poptat",
     everything: "Všechno, co děláme",
@@ -58,7 +58,7 @@ const cs = {
   faq: { eyebrow: "Než se ozvete", title: "Časté otázky" },
   contact: {
     eyebrow: "Kontakt",
-    title: ["Pojďme to ", "zapálit", "."],
+    title: ["Pojďme to ", "rozjet", "."],
     text: "Pár vět o projektu stačí. Zbytek doladíme spolu.",
     email: "E-mail",
     phone: "Telefon",
@@ -70,7 +70,7 @@ const cs = {
       { title: "Krátký online hovor", text: "Zdarma a nezávazně. Ujasníme si cíle a možnosti." },
       { title: "Návrh na míru a pevná cena", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a cenu." },
     ],
-    doneTitle: "Zapáleno!",
+    doneTitle: "Máme to!",
     doneText: "Díky za zprávu. Ozveme se do 24 hodin na",
     backHome: "Zpět na úvod",
     stage: "Kde jste?",
@@ -93,7 +93,7 @@ const cs = {
   },
   notFound: {
     eyebrow: "Chyba 404",
-    title: "Tady nic nehoří.",
+    title: "Tahle stránka nikam nevede.",
     text: "Stránka, kterou hledáte, neexistuje nebo se přesunula.",
     home: "Zpět na úvod",
   },
@@ -105,7 +105,7 @@ const cs = {
     p3: ["Máte právo na přístup, opravu, výmaz, omezení zpracování a vznést námitku. Napište nám na ", ". Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů."],
     note: "Tento text je vzorový. Před spuštěním ho nechte zkontrolovat.",
   },
-  mascot: "Jiskra, maskot digifire",
+  mascot: "Jiskra, maskot liftdigi",
   cookies: {
     title: "Cookies",
     text: "S vaším souhlasem měříme návštěvnost přes Google Analytics, abychom věděli, co na webu funguje. Nic dalšího nesledujeme.",
@@ -120,9 +120,9 @@ const cs = {
 export type Strings = typeof cs;
 
 const en: Strings = {
-  nav: { services: "What we do", portfolio: "Portfolio", contact: "Contact", home: "digifire — home", menu: "Menu", language: "Language" },
+  nav: { services: "What we do", portfolio: "Portfolio", contact: "Contact", home: "liftdigi — home", menu: "Menu", language: "Language" },
   cta: {
-    ignite: "Ignite your project",
+    ignite: "Start your project",
     pathsEyebrow: "Let's connect",
     pathsTitle: "What brings you here?",
     unsure: "Not sure where you fit?",
@@ -132,7 +132,7 @@ const en: Strings = {
   },
   footer: { privacy: "Privacy policy" },
   home: {
-    h1: ["Igniting", "digital projects"],
+    h1: ["Lifting", "digital projects higher"],
     lead: ["We launch new projects from scratch, or ", "strengthen the ones", " already running. We build tailored solutions with measurable results."],
     whatWeDo: "What we do",
     scrollDown: "Continue to What we do",
@@ -145,7 +145,7 @@ const en: Strings = {
     viewPortfolio: "View portfolio",
     processEyebrow: "How we work",
     processTitle: "Four steps to growth",
-    refsTitle: ["Projects that are ", "on fire"],
+    refsTitle: ["Projects that ", "take off"],
     fullPortfolio: "Full portfolio",
     reviewsEyebrow: "Reviews",
     reviewsTitle: "What clients say",
@@ -155,7 +155,7 @@ const en: Strings = {
   card: { more: "Learn more" },
   services: {
     eyebrow: "What we do",
-    title: ["Everything we can ", "ignite"],
+    title: ["Everything we can ", "lift"],
     text: "Every solution is built to measure. Together we'll choose what helps you most: a single service or everything at once.",
     enquire: "Get a free quote",
     everything: "Everything we do",
@@ -176,7 +176,7 @@ const en: Strings = {
   faq: { eyebrow: "Before you get in touch", title: "Frequently asked questions" },
   contact: {
     eyebrow: "Contact",
-    title: ["Let's ", "ignite", " it."],
+    title: ["Let's get it ", "moving", "."],
     text: "A few lines about your project are enough. We'll fine-tune the rest together.",
     email: "Email",
     phone: "Phone",
@@ -188,7 +188,7 @@ const en: Strings = {
       { title: "A short online call", text: "Free and with no obligation. We'll clarify your goals and options." },
       { title: "A tailored proposal and fixed price", text: "Within a week you get a plan built around your needs, a timeline and a price." },
     ],
-    doneTitle: "Ignited!",
+    doneTitle: "Got it!",
     doneText: "Thanks for your message. We'll get back to you within 24 hours at",
     backHome: "Back to home",
     stage: "Where are you?",
@@ -211,7 +211,7 @@ const en: Strings = {
   },
   notFound: {
     eyebrow: "Error 404",
-    title: "Nothing's burning here.",
+    title: "This page leads nowhere.",
     text: "The page you're looking for doesn't exist or has moved.",
     home: "Back to home",
   },
@@ -223,7 +223,7 @@ const en: Strings = {
     p3: ["You have the right to access, rectify and erase your data, to restrict its processing and to object. Write to us at ", ". You also have the right to lodge a complaint with the Czech Office for Personal Data Protection."],
     note: "This text is a template. Have it reviewed before launch.",
   },
-  mascot: "Spark, the digifire mascot",
+  mascot: "Spark, the liftdigi mascot",
   cookies: {
     title: "Cookies",
     text: "With your consent, we measure traffic with Google Analytics so we know what works on the site. We don't track anything else.",

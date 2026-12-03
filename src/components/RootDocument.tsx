@@ -5,7 +5,7 @@ import "../index.css";
 import { SITE, pages, languageAlternates } from "../seo";
 import { contents, pathFor, servicePath, type Locale } from "../i18n";
 
-// Fonty se hostují přímo z digifire.cz (rychlejší, bez dotazů na Google, bez posunu rozvržení).
+// Fonty se hostují přímo z liftdigi.cz (rychlejší, bez dotazů na Google, bez posunu rozvržení).
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-grotesk", display: "swap" });
 const caveat = Caveat({ subsets: ["latin", "latin-ext"], weight: "500", variable: "--font-caveat", display: "swap", preload: false });
@@ -16,11 +16,11 @@ export function rootMetadata(locale: Locale): Metadata {
   const p = pages[home];
   return {
     metadataBase: new URL(SITE),
-    title: { default: p.title, template: "%s | digifire" },
+    title: { default: p.title, template: "%s | liftdigi" },
     description: p.description,
-    applicationName: "digifire",
+    applicationName: "liftdigi",
     alternates: { canonical: home, languages: languageAlternates(home) },
-    openGraph: { type: "website", siteName: "digifire", locale: locale === "en" ? "en_US" : "cs_CZ", url: home, title: p.title, description: p.description },
+    openGraph: { type: "website", siteName: "liftdigi", locale: locale === "en" ? "en_US" : "cs_CZ", url: home, title: p.title, description: p.description },
     twitter: { card: "summary_large_image" },
     icons: { icon: "/favicon.svg" },
     formatDetection: { telephone: false },
@@ -39,7 +39,7 @@ function jsonLd(locale: Locale) {
       {
         "@type": "ProfessionalService",
         "@id": `${SITE}/#organization`,
-        name: "digifire",
+        name: "liftdigi",
         url: `${SITE}/`,
         logo: `${SITE}/logo.svg`,
         image: `${SITE}/opengraph-image`,
@@ -54,7 +54,7 @@ function jsonLd(locale: Locale) {
         telephone: c.company.phone.replace(/\s/g, ""),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: locale === "en" ? "digifire services" : "Služby digifire",
+          name: locale === "en" ? "liftdigi services" : "Služby liftdigi",
           itemListElement: c.services.map((s) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name: s.title, description: s.short, url: `${SITE}${servicePath(locale, s.slug)}` },
@@ -65,7 +65,7 @@ function jsonLd(locale: Locale) {
         "@type": "WebSite",
         "@id": `${SITE}${locale === "en" ? "/en" : ""}/#website`,
         url: `${SITE}${home === "/" ? "/" : home}`,
-        name: "digifire",
+        name: "liftdigi",
         inLanguage: locale === "en" ? "en" : "cs-CZ",
         publisher: { "@id": `${SITE}/#organization` },
       },

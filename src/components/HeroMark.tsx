@@ -8,7 +8,7 @@ import type { Strings } from "../strings";
 
 /** Štítky služeb kolem zápalky: [česká adresa služby, popisek, pozice, zpoždění vznášení] */
 const CHIPS: [string, keyof Strings["heroChips"], string, string][] = [
-  ["weby-a-e-shopy", "web", "left-[-2%] top-[22%]", "0s"],
+  ["weby-a-e-shopy", "web", "right-[-10%] top-[26%]", "0s"],
   ["design-a-branding", "design", "left-[26%] top-[-4%]", "-1.2s"],
   ["socialni-site", "social", "left-[-6%] top-[52%]", "-2.4s"],
   ["reporty-a-data", "data", "right-[-4%] top-[58%]", "-0.6s"],

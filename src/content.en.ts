@@ -1,4 +1,4 @@
-// English content of digifire.cz — same structure as content.ts (Czech).
+// English content of liftdigi.cz — same structure as content.ts (Czech).
 // Services are in the same order as in content.ts; their URLs are mapped in src/i18n.ts.
 import type { IconName, Service } from "./content";
 import * as cs from "./content";
@@ -7,7 +7,7 @@ export type { IconName, Service, Reference } from "./content";
 
 export const company = {
   ...cs.company,
-  tagline: "Igniting digital projects",
+  tagline: "Lifting digital projects higher",
   area: "Online across the Czech Republic",
 };
 

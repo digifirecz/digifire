@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 
 type Mood = "happy" | "wink" | "fire" | "idea" | "wave";
 
-/** Maskot digifire — zápalka s pixelovou hlavou, která všude něco zapálí. */
+/** Maskot liftdigi — zápalka s pixelovou hlavou, která všude něco zapálí. */
 export function Jiskra({ mood = "happy", body = "#0B0B0C", head = "#FF4D00", className = "" }: { mood?: Mood; body?: string; head?: string; className?: string }) {
   const label = useI18n().t.mascot;
   const eyes =

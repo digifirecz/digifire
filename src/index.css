@@ -18,7 +18,7 @@
   --color-sand: #ECE8E1;
   --color-muted: #6B6862;
 
-  /* barvy používané administrací (Digifire Hub) */
+  /* barvy používané administrací (liftdigi Hub) */
   --color-brand: #FF4D00;
   --color-brand-alt: #FF9A1F;
   --color-bg-dark: #0B0B0C;
@@ -52,7 +52,7 @@
   button { cursor: pointer; }
 }
 
-/* ===== Typografický systém digifire =====
+/* ===== Typografický systém liftdigi =====
    Space Grotesk = nadpisy, Inter = text, Caveat = jen ručně psané poznámky. */
 @layer components {
   .t-display   { @apply font-display font-bold tracking-[-0.05em] leading-[0.95] text-[clamp(3rem,7vw,6rem)]; }
