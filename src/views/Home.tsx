@@ -1,10 +1,10 @@
 "use client";
 import { ToolIcon } from "../components/ToolIcon";
 import { HeroMark } from "../components/HeroMark";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from "../components/ui";
 import { SplitReveal } from "../components/fx";
@@ -41,7 +41,7 @@ function Hero() {
         </div>
         <div className="relative max-w-4xl">
           <h1 className="t-display">
-            <SplitReveal text={t.home.h1[0]} delay={0} wordClass={() => "text-ember"} />
+            <SplitReveal text={t.home.h1[0]} delay={0} wordClass={(_, i) => (i === 0 ? "text-ember" : "")} />
             <br />
             <SplitReveal text={t.home.h1[1]} delay={0.08} />
           </h1>
@@ -88,19 +88,45 @@ function Hero() {
 /* 2 ---------- CO DĚLÁME: co přesně umíte? ---------- */
 function Services() {
   const { c, t, path } = useI18n();
+  const track = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(() => { update(); window.addEventListener("resize", update); return () => window.removeEventListener("resize", update); }, []);
+  // posun o šířku jedné karty (včetně mezery)
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>("[data-card]");
+    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: "smooth" });
+  };
+  const arrow = "absolute top-1/2 -translate-y-1/2 z-10 hidden sm:flex w-12 h-12 rounded-full bg-white border border-ink/15 shadow-[0_6px_20px_-6px_rgba(11,11,12,0.25)] items-center justify-center text-ink transition-colors duration-300 hover:bg-ink hover:text-white hover:border-ink disabled:bg-paper disabled:text-ink/25 disabled:border-ink/10 disabled:shadow-none disabled:cursor-default disabled:hover:bg-paper disabled:hover:text-ink/25";
   return (
     <section id="co-delame" className="py-20 sm:py-28 bg-white border-b border-ink/10 scroll-mt-16">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <SectionHead eyebrow={t.home.whatWeDo} title={t.home.servicesTitle} text={t.home.servicesText} />
-          <Reveal className="shrink-0"><ButtonLink to={path("services")} variant="outlineDark">{t.home.allServices}</ButtonLink></Reveal>
+          <Reveal className="shrink-0">
+            <ButtonLink to={path("services")} variant="outlineDark">{t.home.allServices}</ButtonLink>
+          </Reveal>
         </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {c.services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 3) * 0.06}>
+        {/* Služby v jednom vodorovném pásu: šipky, tažení prstem nebo touchpadem; karty se zarovnají */}
+        <div className="relative">
+        <button type="button" onClick={() => scroll(-1)} disabled={edge.start} aria-label={t.home.prev} className={`${arrow} left-0 -translate-x-1/2`}><ArrowLeft className="w-5 h-5" /></button>
+        <button type="button" onClick={() => scroll(1)} disabled={edge.end} aria-label={t.home.next} className={`${arrow} right-0 translate-x-1/2`}><ArrowRight className="w-5 h-5" /></button>
+        <div
+          ref={track}
+          onScroll={update}
+          className="mt-12 pt-2 pb-6 flex gap-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {c.services.map((s) => (
+            <div key={s.slug} data-card className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-2.5rem)/3.25)]">
               <ServiceCard s={s} />
-            </Reveal>
+            </div>
           ))}
+        </div>
         </div>
         <ToolsMarquee />
       </Container>

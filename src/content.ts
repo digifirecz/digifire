@@ -81,6 +81,7 @@ export const services: Service[] = [
     slug: "modernizace-a-redesign",
     icon: "RefreshCw",
     title: "Modernizace a redesign",
+    image: "/img/sluzby/modernizace-a-redesign.jpg",
     short: "Starý web nebo aplikaci převedeme na moderní technologie i vzhled.",
     intro: "Zastaralý web, pomalá aplikace nebo systém, do kterého se bojíte sáhnout? Převedeme ho na moderní technologie, osvěžíme design a zachováme to, co funguje, včetně pozic v Googlu.",
     deliverables: [

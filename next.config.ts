@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
       // Původní značka digifire → nová doména liftdigi (Google tak převede vše, co web získal).
       { source: "/:path*", has: [{ type: "host", value: "www.digifire.cz" }], destination: "https://www.liftdigi.cz/:path*", permanent: true },
       { source: "/:path*", has: [{ type: "host", value: "digifire.cz" }], destination: "https://www.liftdigi.cz/:path*", permanent: true },
+      // liftdigi.com je pro zahraničí → úvod vede na anglickou verzi, ostatní adresy beze změny na hlavní doménu.
+      ...["liftdigi.com", "www.liftdigi.com"].flatMap((host) => [
+        { source: "/", has: [{ type: "host" as const, value: host }], destination: "https://www.liftdigi.cz/en", permanent: true },
+        { source: "/:path+", has: [{ type: "host" as const, value: host }], destination: "https://www.liftdigi.cz/:path+", permanent: true },
+      ]),
       { source: "/o-nas", destination: "/", permanent: true },
       { source: "/reference", destination: "/portfolio", permanent: true },
       // Interní adresy (/cs/…, /en/sluzby…) nemají být vidět → přesměrovat na veřejné (žádný duplicitní obsah).

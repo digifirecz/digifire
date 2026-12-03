@@ -50,6 +50,7 @@ export const services: Service[] = [
     slug: "modernization-and-redesign",
     icon: "RefreshCw",
     title: "Modernization & redesign",
+    image: "/img/sluzby/modernizace-a-redesign.jpg",
     short: "We move your old website or app to modern technology and a modern look.",
     intro: "An outdated website, a slow app or a system you're afraid to touch? We move it to modern technology, refresh the design and keep what works, including your Google rankings.",
     deliverables: [
