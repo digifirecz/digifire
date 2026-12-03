@@ -24,7 +24,7 @@ export const company = {
   legal: "liftdigi", // TODO: obchodní jméno / IČO
   tagline: "Posouváme digitální projekty výš",
   email: "info@liftdigi.cz",
-  phone: "+420 731 373 763",
+  phone: "+420 731 363 763",
   city: "Brno",
   address: "Brno", // TODO: doplňte ulici, např. "Ulice 123, 602 00 Brno"
   area: "Online po celé ČR",
