@@ -51,7 +51,7 @@ function jsonLd(locale: Locale) {
         // Profily na sítích → Google je propojí s firmou
         sameAs: Object.values(c.company.social).filter(Boolean),
         email: c.company.email,
-        telephone: c.company.phone.replace(/\s/g, ""),
+        // telefon záměrně ne: je jen pro lidi na webu, ne pro roboty
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: locale === "en" ? "liftdigi services" : "Služby liftdigi",

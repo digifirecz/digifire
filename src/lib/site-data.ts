@@ -2,6 +2,7 @@ import "server-only";
 import * as content from "../content";
 import { contents, type Locale } from "../i18n";
 import type { Reference } from "../content";
+import { encodePhone } from "./phone-code";
 import type { SiteData, Testimonial, ClientLogo, FaqItem } from "./site";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -45,7 +46,8 @@ export async function getSiteData(locale: Locale = "cs"): Promise<SiteData> {
     company: {
       ...local.company,
       email: pick(c.email) ?? content.company.email,
-      phone: pick(c.phone) ?? content.company.phone,
+      // zakódovaný, aby ho roboti nevytáhli z HTML (viz lib/phone-code.ts)
+      phone: encodePhone(pick(c.phone) ?? content.company.phone),
       legal: pick(c.legal) ?? content.company.legal,
       address: pick(c.address) ?? content.company.address,
       // oblast působení je text → v angličtině vždy z content.en.ts

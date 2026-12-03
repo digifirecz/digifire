@@ -9,6 +9,7 @@ import { Container, Eyebrow, Reveal } from "./ui";
 import { SmoothScroll } from "./fx";
 import { CookieConsent, analyticsEnabled, openCookieSettings } from "./CookieConsent";
 import { useSite, useI18n } from "../lib/site";
+import { usePhone, PHONE_PLACEHOLDER } from "../lib/phone";
 import { translatePath, type PageKey } from "../i18n";
 
 const NAV: { key: PageKey; label: "services" | "portfolio" | "contact" }[] = [
@@ -162,6 +163,7 @@ export function CtaBand() {
 
 function Footer({ flush }: { flush: boolean }) {
   const { company } = useSite();
+  const phone = usePhone(company.phone);
   const { t, path } = useI18n();
   const socials = [
     { I: Facebook, label: "Facebook", href: company.social.facebook },
@@ -180,7 +182,7 @@ function Footer({ flush }: { flush: boolean }) {
           <div className="flex flex-col md:items-end gap-4">
             <div className="flex flex-col md:items-end gap-2.5 text-white/85">
               <a href={`mailto:${company.email}`} className="flex items-center gap-2.5 hover:text-ember transition-colors"><Mail className="w-4 h-4" />{company.email}</a>
-              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex items-center gap-2.5 hover:text-ember transition-colors"><Phone className="w-4 h-4" />{company.phone}</a>
+              <a href={phone ? `tel:${phone.replace(/\s/g, "")}` : undefined} className="flex items-center gap-2.5 hover:text-ember transition-colors"><Phone className="w-4 h-4" />{phone ?? PHONE_PLACEHOLDER}</a>
             </div>
             <div className="flex gap-3">
               {socials.map(({ I, label, href }) => (

@@ -9,6 +9,7 @@ import { Jiskra } from "../components/Jiskra";
 import { Faq } from "../components/Faq";
 import { CzMap } from "../components/CzMap";
 import { useSite, useI18n } from "../lib/site";
+import { usePhone, PHONE_PLACEHOLDER } from "../lib/phone";
 
 const field = "w-full rounded-xl bg-paper border border-ink/10 px-4 py-3.5 text-[15px] outline-none placeholder:text-ink/35 focus:bg-white focus:border-ember focus:ring-4 focus:ring-ember/10 transition";
 
@@ -32,6 +33,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 export default function ContactPage() {
   const { company } = useSite();
+  const phone = usePhone(company.phone);
   const { locale, c, t: { contact: t }, path } = useI18n();
   const paths = c.paths;
   const [stage, setStage] = useState("");
@@ -85,9 +87,9 @@ export default function ContactPage() {
                 <span className="w-11 h-11 rounded-full bg-white border border-ink/10 flex items-center justify-center group-hover:bg-ember group-hover:border-ember group-hover:text-white transition-colors"><Mail className="w-[18px] h-[18px]" /></span>
                 <span><span className="block text-sm text-muted">{t.email}</span><span className="font-semibold">{company.email}</span></span>
               </a>
-              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="group flex items-center gap-4">
+              <a href={phone ? `tel:${phone.replace(/\s/g, "")}` : undefined} className="group flex items-center gap-4">
                 <span className="w-11 h-11 rounded-full bg-white border border-ink/10 flex items-center justify-center group-hover:bg-ember group-hover:border-ember group-hover:text-white transition-colors"><Phone className="w-[18px] h-[18px]" /></span>
-                <span><span className="block text-sm text-muted">{t.phone}</span><span className="font-semibold">{company.phone}</span></span>
+                <span><span className="block text-sm text-muted">{t.phone}</span><span className="font-semibold">{phone ?? PHONE_PLACEHOLDER}</span></span>
               </a>
               <div className="flex items-center gap-4">
                 <span className="w-11 h-11 rounded-full bg-white border border-ink/10 flex items-center justify-center"><MapPin className="w-[18px] h-[18px]" /></span>
