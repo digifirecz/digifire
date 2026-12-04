@@ -51,13 +51,13 @@ export const services: Service[] = [
     image: "/img/sluzby/weby-a-e-shopy.jpg",
     icon: "Globe",
     title: "Weby a e-shopy",
-    short: "Weby, e-shopy i B2B obchody na míru, které přivádějí zákazníky.",
-    intro: "Navrhneme, postavíme a spustíme web nebo e-shop, který se snadno ovládá, rychle načítá a snadno ho upravíte i sami.",
+    short: "Weby, e-shopy i B2B portály na míru, které přivádějí zákazníky.",
+    intro: "Navrhneme, postavíme a spustíme web nebo e-shop, který se rychle načítá a snadno ho upravíte i sami.",
     deliverables: [
       { title: "UX a návrh na míru", text: "Zjistíme, co vaši zákazníci potřebují, a navrhneme intuitivní web bez šablony z katalogu." },
       { title: "Vývoj a spuštění", text: "Rychlý a bezpečný web, který funguje na mobilu a dobře se umisťuje v Googlu." },
       { title: "E-shopy a B2B", text: "E-shopy pro zákazníky i objednávkové portály pro firemní odběratele s vlastními ceníky." },
-      { title: "Rychlost a přístupnost", text: "Optimalizace podle Core Web Vitals, aby nikdo nečekal a web byl použitelný pro všechny." },
+      { title: "Rychlost a přístupnost", text: "Ladíme rychlost a přístupnost, aby nikdo nečekal a web zvládl používat každý." },
     ],
     outcomes: ["Web, který přivádí poptávky", "Snadná správa obsahu", "Rychlost a dobré pozice v Googlu"],
     stack: ["PHP", "JavaScript", "React", "Vue", "Next.js", "WordPress", "WooCommerce", "Shoptet", "Shopify", "Figma"],
@@ -137,7 +137,7 @@ export const services: Service[] = [
       { title: "Reklama na sítích a v Googlu", text: "Meta, Google Ads, Sklik, TikTok, YouTube i LinkedIn s přesným cílením." },
       { title: "SEO", text: "Lepší pozice ve vyhledávání: technika webu, obsah a klíčová slova." },
       { title: "E-mail marketing", text: "Newslettery a automatické e-maily, které vrací zákazníky zpět." },
-      { title: "Měření a ladění", text: "Každý týden optimalizujeme a jasně ukážeme, kolik se vrátilo." },
+      { title: "Měření a ladění", text: "Kampaně průběžně ladíme a jasně ukážeme, co vám přinesly." },
     ],
     outcomes: ["Víc poptávek a objednávek", "Rozpočet pod kontrolou", "Jasný přehled o návratnosti"],
     stack: ["Meta Ads", "Google Ads", "Sklik", "TikTok Ads", "YouTube", "LinkedIn Ads", "Search Console", "Mailchimp", "Ecomail"],
@@ -150,7 +150,7 @@ export const services: Service[] = [
     short: "Logo, vizuální identita a podklady, které drží pohromadě.",
     intro: "Logo s příběhem a vizuální styl, který funguje všude: na webu, sítích, v prezentaci i na vizitce.",
     deliverables: [
-      { title: "Logo a příběh značky", text: "Ne jen obrázek. Logo, které něco znamená a dá se nakreslit i tužkou." },
+      { title: "Logo a příběh značky", text: "Nejen obrázek. Logo, které něco znamená a dá se nakreslit i tužkou." },
       { title: "Vizuální styl", text: "Barvy, písma, fotky a ikonky, které spolu drží." },
       { title: "Tiskoviny a merch", text: "Vizitky, letáky, prezentace, ale i trička, hrnky nebo samolepky. Navrhneme i zajistíme výrobu." },
       { title: "Grafický manuál", text: "Jednoduchý návod, jak se značkou zacházet, aby vypadala všude stejně." },
@@ -171,7 +171,7 @@ export const services: Service[] = [
       { title: "Pravidelné reporty", text: "Týdenní nebo měsíční přehled rovnou do e-mailu, srozumitelně okomentovaný." },
       { title: "Doporučení", text: "Nejen čísla, ale i co z nich plyne a co udělat dál." },
     ],
-    outcomes: ["Rozhodování podle dat, ne podle pocitu", "Úspora času s ručními tabulkami", "Přehled kdykoli z mobilu"],
+    outcomes: ["Rozhodování podle dat, ne podle pocitu", "Žádné ruční skládání tabulek", "Přehled kdykoli z mobilu"],
     stack: ["Looker Studio", "Power BI", "Google Analytics 4", "Google Sheets", "Excel", "Reporty na míru"],
   },
   {
@@ -198,7 +198,7 @@ export const paths = [
   {
     tag: "Začínáte",
     title: "Rozjíždíte nový projekt",
-    text: "Máte nápad nebo firmu a chcete ji dostat do digitálu. Zařídíme všechno od značky po první zákazníky.",
+    text: "Máte nápad nebo firmu a chcete začít online. Zařídíme všechno od značky po první zákazníky.",
     cta: "Chci rozjet projekt",
   },
   {
@@ -229,14 +229,14 @@ export const process = [
   { step: "01", image: "/img/kroky/krok-1.jpg", title: "Úvodní hovor", text: "Probereme cíle a představy. Zdarma a nezávazně." },
   { step: "02", image: "/img/kroky/krok-2.jpg", title: "Návrh", text: "Do týdne dostanete plán šitý na vaše potřeby, termín a pevnou cenu." },
   { step: "03", image: "/img/kroky/krok-3.jpg", title: "Realizace", text: "Průběžně ukazujeme výsledky. Poslední slovo máte vy." },
-  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Spuštění", text: "Spustíme a dál měříme, vyhodnocujeme a ladíme k růstu." },
+  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Spuštění", text: "Spustíme a dál měříme a ladíme, aby to rostlo." },
 ];
 
 export const values: { icon: IconName; title: string; text: string }[] = [
   { icon: "Zap", title: "Snadné a rychlé", text: "Intuitivní ovládání a rychlé načítání. Bez návodu, bez čekání." },
-  { icon: "ShieldCheck", title: "Bezpečné a spolehlivé", text: "Zabezpečení a ochrana dat od prvního řádku kódu. Otestované na každém zařízení." },
+  { icon: "ShieldCheck", title: "Bezpečné a spolehlivé", text: "Zabezpečení a ochrana dat od prvního řádku kódu. Otestované na mobilu, tabletu i počítači." },
   { icon: "BarChart", title: "Měřitelné výsledky", text: "Vše měříme a reportujeme. Každá koruna jde tam, kde přináší nejvíc." },
-  { icon: "Handshake", title: "Zákazník na prvním místě", text: "Co jde splnit, splníme. A vše řešíte s jedním člověkem." },
+  { icon: "Handshake", title: "Zákazník na prvním místě", text: "Nasloucháme a co slíbíme, splníme. Vše řešíte s jedním člověkem." },
 ]
 
 /** Nástroje a platformy, se kterými pracujeme — po skupinách. */
@@ -285,7 +285,7 @@ export const references: Reference[] = [];
 export const testimonials: { quote: string; name: string; role: string; company: string; photo?: string }[] = [];
 
 export const faq = [
-  { q: "Kolik to stojí?", a: "Podle rozsahu. Po úvodním hovoru dostanete pevnou cenu, která se už nemění." },
+  { q: "Kolik to stojí?", a: "Podle rozsahu. Po úvodním hovoru dostanete pevnou cenu, která platí, dokud se nezmění zadání." },
   { q: "Musím objednat všechno?", a: "Ne. Začněte jednou službou a další přidejte, až budete chtít." },
   { q: "Jak dlouho to trvá?", a: "Záleží na rozsahu, proto konkrétní termín dostanete v nabídce šité na míru. Jisté je, že domluva i práce jsou svižné: žádné dlouhé čekání ani zbytečné protahování." },
   { q: "Musíme se potkat osobně?", a: "Ne. Sídlíme v Brně a s klienty po celé ČR pracujeme online. Osobně přijedeme, když to dává smysl." },

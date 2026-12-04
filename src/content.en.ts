@@ -19,13 +19,13 @@ export const services: Service[] = [
     image: "/img/sluzby/weby-a-e-shopy.jpg",
     icon: "Globe",
     title: "Websites & e-shops",
-    short: "Custom websites, e-shops and B2B stores that bring in customers.",
-    intro: "We design, build and launch a website or e-shop that is easy to use, loads fast and that you can easily update yourself.",
+    short: "Custom websites, e-shops and B2B portals that bring in customers.",
+    intro: "We design, build and launch a website or e-shop that loads fast and that you can easily update yourself.",
     deliverables: [
       { title: "Custom UX and design", text: "We find out what your customers need and design an intuitive site. No off-the-shelf template." },
       { title: "Development and launch", text: "A fast, secure website that works on mobile and ranks well on Google." },
       { title: "E-shops and B2B", text: "E-shops for consumers and ordering portals for business customers with their own price lists." },
-      { title: "Speed and accessibility", text: "Optimised for Core Web Vitals, so nobody waits and everyone can use the site." },
+      { title: "Speed and accessibility", text: "We fine-tune speed and accessibility, so nobody waits and everyone can use the site." },
     ],
     outcomes: ["A website that brings in enquiries", "Easy content management", "Speed and strong Google rankings"],
     stack: ["PHP", "JavaScript", "React", "Vue", "Next.js", "WordPress", "WooCommerce", "Shoptet", "Shopify", "Figma"],
@@ -105,7 +105,7 @@ export const services: Service[] = [
       { title: "Social and Google ads", text: "Meta, Google Ads, Sklik, TikTok, YouTube and LinkedIn with precise targeting." },
       { title: "SEO", text: "Better search rankings: technical SEO, content and keywords." },
       { title: "Email marketing", text: "Newsletters and automated emails that bring customers back." },
-      { title: "Measuring and fine-tuning", text: "We optimise every week and clearly show what you got back." },
+      { title: "Measuring and fine-tuning", text: "We keep fine-tuning campaigns and clearly show what they brought you." },
     ],
     outcomes: ["More enquiries and orders", "A budget under control", "A clear view of your return"],
     stack: ["Meta Ads", "Google Ads", "Sklik", "TikTok Ads", "YouTube", "LinkedIn Ads", "Search Console", "Mailchimp", "Ecomail"],
@@ -164,7 +164,7 @@ export const paths = [
   {
     tag: "Starting out",
     title: "Launching a new project",
-    text: "You have an idea or a business and want to take it digital. We'll handle everything from the brand to your first customers.",
+    text: "You have an idea or a business and want to get started online. We'll handle everything from the brand to your first customers.",
     cta: "I want to launch a project",
   },
   {
@@ -186,14 +186,14 @@ export const process = [
   { step: "01", image: "/img/kroky/krok-1.jpg", title: "Intro call", text: "We talk through your goals and ideas. Free and with no obligation." },
   { step: "02", image: "/img/kroky/krok-2.jpg", title: "Proposal", text: "Within a week you get a plan tailored to your needs, a timeline and a fixed price." },
   { step: "03", image: "/img/kroky/krok-3.jpg", title: "Delivery", text: "We show progress along the way. You have the final say." },
-  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Launch", text: "We launch, then keep measuring, evaluating and fine-tuning for growth." },
+  { step: "04", image: "/img/kroky/krok-4.jpg", title: "Launch", text: "We launch, then keep measuring and fine-tuning so it keeps growing." },
 ];
 
 export const values: { icon: IconName; title: string; text: string }[] = [
   { icon: "Zap", title: "Simple and fast", text: "Intuitive to use and quick to load. No manual, no waiting." },
-  { icon: "ShieldCheck", title: "Secure and reliable", text: "Security and data protection from the very first line of code. Tested on every device." },
+  { icon: "ShieldCheck", title: "Secure and reliable", text: "Security and data protection from the very first line of code. Tested on mobile, tablet and desktop." },
   { icon: "BarChart", title: "Measurable results", text: "We measure and report everything. Every penny goes where it delivers the most." },
-  { icon: "Handshake", title: "Customer first", text: "If it can be done, we'll do it. And you deal with just one person." },
+  { icon: "Handshake", title: "Customer first", text: "We listen, and what we promise, we deliver. You deal with just one person." },
 ];
 
 export const tools: { group: string; items: string[] }[] = [
@@ -210,9 +210,9 @@ export const references = cs.references;
 export const testimonials = cs.testimonials;
 
 export const faq = [
-  { q: "How much does it cost?", a: "It depends on the scope. After the intro call you get a fixed price that won't change." },
+  { q: "How much does it cost?", a: "It depends on the scope. After the intro call you get a fixed price that holds as long as the brief stays the same." },
   { q: "Do I have to order everything?", a: "No. Start with one service and add more whenever you like." },
   { q: "How long does it take?", a: "It depends on the scope, so you get a specific timeline in your tailored offer. What we can promise is quick communication and swift delivery, with no long waits or unnecessary delays." },
-  { q: "Do we need to meet in person?", a: "No. We're based in Brno and work online with clients across the Czech Republic. We'll come by in person when it makes sense." },
+  { q: "Do we need to meet in person?", a: "No. We're based in Brno and work online with clients worldwide. We'll come by in person when it makes sense." },
   { q: "What if I want changes?", a: "We show progress continuously, so changes are handled right away, not at the end." },
 ];

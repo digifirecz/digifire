@@ -94,7 +94,6 @@ export function PrivacyPage() {
           <p>{t.p2}</p>
           <p>{t.p3[0]}<a className="text-ember underline" href={`mailto:${company.email}`}>{company.email}</a>{t.p3[1]}</p>
           {analyticsEnabled && <p id="cookies">{cookies.privacy}</p>}
-          <p className="text-sm">{t.note}</p>
         </Container>
       </section>
     </SiteLayout>

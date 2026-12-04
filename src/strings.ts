@@ -53,7 +53,7 @@ const cs = {
     breadcrumbHome: "Úvod",
   },
   portfolio: {
-    text: "Weby, sítě a kampaně, které jsme navrhli a postavili. U ukázkových projektů je vidět, jak bychom to udělali pro vás.",
+    text: "Weby, sítě a kampaně, které navrhujeme a stavíme. U ukázkových projektů uvidíte, jak bychom to udělali pro vás.",
     emptyTitle: "První projekty právě vznikají",
     emptyText: "Chcete, aby tu byl ten váš? Ozvěte se a domluvíme se.",
     client: "Klient",
@@ -111,7 +111,6 @@ const cs = {
     p1: (legal: string) => `Správcem osobních údajů je ${legal}. Údaje z kontaktního formuláře (jméno, e-mail, telefon, společnost a zpráva) zpracováváme výhradně za účelem odpovědi na vaši poptávku, na základě oprávněného zájmu a po dobu nezbytně nutnou, nejdéle 24 měsíců.`,
     p2: "Údaje nepředáváme třetím stranám s výjimkou poskytovatelů technické infrastruktury (hosting, databáze), kteří je zpracovávají na základě smlouvy.",
     p3: ["Máte právo na přístup, opravu, výmaz, omezení zpracování a vznést námitku. Napište nám na ", ". Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů."],
-    note: "Tento text je vzorový. Před spuštěním ho nechte zkontrolovat.",
   },
   mascot: "Jiskra, maskot liftdigi",
   cookies: {
@@ -179,7 +178,7 @@ const en: Strings = {
     breadcrumbHome: "Home",
   },
   portfolio: {
-    text: "Websites, social media and campaigns we've designed and built. Demo projects show how we would do it for you.",
+    text: "Websites, social media and campaigns we design and build. Demo projects show how we would do it for you.",
     emptyTitle: "Our first projects are in the works",
     emptyText: "Want yours to be here? Get in touch and let's talk.",
     client: "Client",
@@ -197,7 +196,7 @@ const en: Strings = {
     placeText: "Online meetings, wherever you are",
     billing: "Company details",
     registry: "Sole trader registered in the Czech Trade Register",
-    mapTitle: "Map of the Czech Republic with Brno highlighted",
+    mapTitle: "Map of Europe with the Czech Republic and Brno highlighted",
     next: "What happens next",
     steps: [
       { title: "We'll reply within 24 hours", text: "By email or phone, whichever suits you." },
@@ -237,7 +236,6 @@ const en: Strings = {
     p1: (legal: string) => `The controller of personal data is ${legal}. We process data from the contact form (name, email, phone, company and message) solely to respond to your enquiry, on the basis of legitimate interest and only for as long as necessary, no longer than 24 months.`,
     p2: "We do not share data with third parties, except for technical infrastructure providers (hosting, database) who process it under contract.",
     p3: ["You have the right to access, rectify and erase your data, to restrict its processing and to object. Write to us at ", ". You also have the right to lodge a complaint with the Czech Office for Personal Data Protection."],
-    note: "This text is a template. Have it reviewed before launch.",
   },
   mascot: "Spark, the liftdigi mascot",
   cookies: {
