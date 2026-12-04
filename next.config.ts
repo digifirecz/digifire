@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
         { source: "/en/services/:slug", destination: "/en/sluzby/:slug" },
         { source: "/en/contact", destination: "/en/kontakt" },
         { source: "/en/privacy", destination: "/en/ochrana-osobnich-udaju" },
+        // Ukázkové weby (statické, sestavené ze šablony) v public/ukazky/<web>/
+        { source: "/ukazky/:site([a-z0-9-]+)", destination: "/ukazky/:site/index.html" },
+        { source: "/ukazky/:site([a-z0-9-]+)/:page([a-z0-9-]+)", destination: "/ukazky/:site/:page/index.html" },
       ],
       afterFiles: [],
       fallback: [],

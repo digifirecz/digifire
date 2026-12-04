@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="cs" style="--brand:#0f766e;--accent:#fbbf24;--dark:#0b1f1e"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/ukazky/prutok/_astro/LogoMark.DqurKqtL.css"><style>html,body{background:0 0;margin:0}
+</style></head><body><div id="art" style="display:inline-block;padding:12px"><div class="flex w-max flex-col items-center gap-2 "><p class="text-[18px] font-bold uppercase tracking-[0.22em] text-brand">Ucpaný odpad? Volejte</p><p class="whitespace-nowrap font-display text-[64px] font-extrabold leading-none tracking-tight text-dark">+420 123 456 789</p><p class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-[18px] font-bold uppercase tracking-[0.14em] text-dark"><span class="size-2.5 rounded-full bg-dark"></span>Nonstop 24/7</p></div></div><script>
+      // Rozměr grafiky pro export (čte scripts/export-logo.mjs přes --dump-dom)
+      document.fonts.ready.then(() => {
+        const r = document.getElementById("art").getBoundingClientRect();
+        document.body.dataset.size = `${Math.ceil(r.width)}x${Math.ceil(r.height)}`;
+      });
+    </script></body></html>
