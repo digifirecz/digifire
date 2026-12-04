@@ -22,9 +22,26 @@ function readConsent(): string | null {
   try { return localStorage.getItem(KEY); } catch { return null; }
 }
 
+/** Měří se jen na ostrém webu (ne na localhostu ani v náhledech Vercelu). */
+const LIVE_HOSTS = ["www.liftdigi.cz", "liftdigi.cz"];
+/** Vlastní zařízení: otevřete www.liftdigi.cz/?notrack=1 (zpět: ?notrack=0). */
+const NOTRACK_KEY = "liftdigi-notrack";
+
+function trackingAllowed(): boolean {
+  if (!LIVE_HOSTS.includes(location.hostname)) return false;
+  try {
+    const q = new URLSearchParams(location.search).get("notrack");
+    if (q === "1") localStorage.setItem(NOTRACK_KEY, "1");
+    if (q === "0") localStorage.removeItem(NOTRACK_KEY);
+    return localStorage.getItem(NOTRACK_KEY) !== "1";
+  } catch {
+    return true;
+  }
+}
+
 function loadGa() {
   const w = window as unknown as { dataLayer: unknown[]; gtag?: (...a: unknown[]) => void; __gaLoaded?: boolean };
-  if (!GA_ID || w.__gaLoaded) return;
+  if (!GA_ID || w.__gaLoaded || !trackingAllowed()) return;
   w.__gaLoaded = true;
   w.dataLayer = w.dataLayer || [];
   w.gtag = function gtag() { w.dataLayer.push(arguments); };
@@ -60,6 +77,7 @@ export function CookieConsent() {
 
   useEffect(() => {
     if (!analyticsEnabled) return;
+    trackingAllowed(); // uloží ?notrack=1/0 hned, i když souhlas ještě nepadl
     const c = readConsent();
     if (c === "granted") loadGa();
     else if (c === null) setOpen(true);
