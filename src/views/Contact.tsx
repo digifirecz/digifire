@@ -113,6 +113,12 @@ export default function ContactPage() {
                 ))}
               </ol>
             </div>
+
+            {/* Identifikace podnikatele (§ 435 OZ) */}
+            <div className="mt-12 pt-8 border-t border-ink/10 text-sm text-muted leading-relaxed">
+              <div className="font-semibold text-ink">{t.billing}</div>
+              <p className="mt-2">{company.legal}<br />{t.registry}</p>
+            </div>
           </div>
 
           {/* FORMULÁŘ */}

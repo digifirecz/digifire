@@ -196,7 +196,7 @@ function Footer({ flush }: { flush: boolean }) {
           </div>
         </div>
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 justify-between text-sm text-white/40">
-          <span>© {new Date().getFullYear()} {company.legal} · {t.footer.registry}</span>
+          <span>© {new Date().getFullYear()} {company.name}</span>
           <span className="flex gap-5">
             {analyticsEnabled && <button onClick={openCookieSettings} className="hover:text-white transition-colors">{t.cookies.settings}</button>}
             <Link href={path("privacy")} className="hover:text-white transition-colors">{t.footer.privacy}</Link>

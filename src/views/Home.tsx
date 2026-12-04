@@ -4,7 +4,7 @@ import { HeroMark } from "../components/HeroMark";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowLeft, ArrowRight, UserRound } from "lucide-react";
 import { SiteLayout } from "../components/Layout";
 import { Container, Eyebrow, Reveal, ButtonLink, Icon, Photo, Squiggle } from "../components/ui";
 import { SplitReveal } from "../components/fx";
@@ -217,6 +217,44 @@ function Process() {
   );
 }
 
+/* 4b ---------- ZAKLADATEL: kdo za tím stojí? (ikonka, dokud nebude skutečná fotka) ---------- */
+const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/filip-machala-54bb95453/";
+
+function Founder() {
+  const { t } = useI18n();
+  return (
+    <section className="py-20 sm:py-28">
+      <Container>
+        <Reveal className="relative overflow-hidden rounded-[32px] bg-ink text-white px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+          <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-ember/25 blur-3xl" />
+          <div className="relative grid md:grid-cols-[auto_1fr] gap-10 md:gap-14 items-center">
+            <div className="flex md:flex-col items-center gap-5">
+              <span className="w-24 h-24 sm:w-36 sm:h-36 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center">
+                <UserRound className="w-12 h-12 sm:w-16 sm:h-16 text-ember" strokeWidth={1.5} />
+              </span>
+              <span className="md:text-center">
+                <span className="block font-display text-xl font-bold">Filip Machala</span>
+                <span className="text-sm text-white/55">{t.home.founderRole}</span>
+              </span>
+            </div>
+            <div>
+              <Eyebrow light>{t.home.founderEyebrow}</Eyebrow>
+              <blockquote className="mt-5 font-display text-xl sm:text-2xl leading-snug tracking-[-0.01em] text-white/90">
+                <span className="text-ember">„</span>{t.home.founderQuote}<span className="text-ember">“</span>
+              </blockquote>
+              {FOUNDER_LINKEDIN && (
+                <a href={FOUNDER_LINKEDIN} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-ember transition-colors">
+                  LinkedIn <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
 /* 5 ---------- REFERENCE: máte to za sebou? (zobrazí se po doplnění v content.ts) ---------- */
 function References() {
   const { references } = useSite();
@@ -291,6 +329,7 @@ export default function Home() {
       <Services />
       <WhyUs />
       <Process />
+      <Founder />
       <References />
       <Testimonials />
     </SiteLayout>
