@@ -32,7 +32,7 @@ export const company = {
   social: {
     facebook: "https://www.facebook.com/liftdigicz",
     instagram: "https://www.instagram.com/liftdigicz/",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/liftdigi/",
     youtube: "https://www.youtube.com/@liftdigi",
   },
 };
