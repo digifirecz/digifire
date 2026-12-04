@@ -9,7 +9,7 @@ import { useI18n } from "../lib/site";
  * (web pak žádné cookies nepoužívá, není k čemu dávat souhlas).
  * ID vložte sem, např. "G-ABC123XYZ9".
  */
-export const GA_ID = "";
+export const GA_ID: string = "G-D3XE3MYQZ7";
 
 const KEY = "df-consent"; // "granted" | "denied"
 const OPEN_EVENT = "df:cookies";
