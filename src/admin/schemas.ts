@@ -183,5 +183,6 @@ export const contactFields: Field[] = [
   { key: "area", label: "Působnost", type: "text", placeholder: "Online po celé ČR" },
   { key: "facebook", label: "Facebook", type: "url" },
   { key: "instagram", label: "Instagram", type: "url" },
+  { key: "youtube", label: "YouTube", type: "url" },
   { key: "linkedin", label: "LinkedIn", type: "url" },
 ];

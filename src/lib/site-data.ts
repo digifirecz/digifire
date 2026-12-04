@@ -55,6 +55,7 @@ export async function getSiteData(locale: Locale = "cs"): Promise<SiteData> {
       social: {
         facebook: pick(c.facebook) ?? content.company.social.facebook,
         instagram: pick(c.instagram) ?? content.company.social.instagram,
+        youtube: pick(c.youtube) ?? content.company.social.youtube,
         linkedin: pick(c.linkedin) ?? content.company.social.linkedin,
       },
     },

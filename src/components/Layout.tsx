@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Youtube, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { Container, Eyebrow, Reveal } from "./ui";
 import { SmoothScroll, rememberScrollFor } from "./fx";
@@ -170,6 +170,7 @@ function Footer({ flush }: { flush: boolean }) {
     { I: Facebook, label: "Facebook", href: company.social.facebook },
     { I: Instagram, label: "Instagram", href: company.social.instagram },
     { I: Linkedin, label: "LinkedIn", href: company.social.linkedin },
+    { I: Youtube, label: "YouTube", href: company.social.youtube },
   ].filter((x) => x.href);
   return (
     <footer className={`bg-ink text-white pb-8 ${flush ? "pt-6" : "pt-16"}`}>
