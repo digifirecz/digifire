@@ -12,7 +12,7 @@ const cs = {
     bandTitle: "Máte projekt?",
     bandAccent: "Pojďme to probrat.",
   },
-  footer: { privacy: "Ochrana osobních údajů" },
+  footer: { privacy: "Ochrana osobních údajů", registry: "zapsán v živnostenském rejstříku" },
   home: {
     h1: ["Posouváme digitální", "projekty výš"],
     lead: ["Rozjedeme nový projekt od nuly, nebo ", "posílíme ten", ", který už běží. Vytvoříme řešení na míru s měřitelnými výsledky."],
@@ -133,7 +133,7 @@ const en: Strings = {
     bandTitle: "Got a project?",
     bandAccent: "Let's talk it through.",
   },
-  footer: { privacy: "Privacy policy" },
+  footer: { privacy: "Privacy policy", registry: "registered in the Czech Trade Register" },
   home: {
     h1: ["Lifting digital", "projects higher"],
     lead: ["We launch new projects from scratch, or ", "strengthen the ones", " already running. We build tailored solutions with measurable results."],

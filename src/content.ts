@@ -21,7 +21,7 @@ export interface Service {
 
 export const company = {
   name: "liftdigi",
-  legal: "liftdigi", // TODO: obchodní jméno / IČO
+  legal: "Filip Machala, IČO 19927827, Valtická 4143/3, 628 00 Brno",
   tagline: "Posouváme digitální projekty výš",
   email: "info@liftdigi.cz",
   phone: "+420 731 363 763",
