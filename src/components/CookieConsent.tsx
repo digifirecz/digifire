@@ -74,7 +74,7 @@ export function CookieConsent() {
   const btn = "flex-1 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300";
   return (
     <div role="dialog" aria-live="polite" aria-label={t.cookies.title}
-      className="hero-in fixed z-[60] bottom-4 left-4 right-4 sm:right-auto sm:max-w-sm rounded-3xl bg-white border border-ink/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)] p-6">
+      className="hero-in fixed z-[60] bottom-4 left-4 right-4 sm:left-auto sm:max-w-sm rounded-3xl bg-white border border-ink/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)] p-6">
       <div className="font-display font-bold text-lg">{t.cookies.title}</div>
       <p className="mt-2 text-sm text-muted leading-relaxed">
         {t.cookies.text}{" "}
