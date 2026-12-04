@@ -13,6 +13,7 @@ import dynamic from "next/dynamic";
 const EuMap = dynamic(() => import("../components/EuMap").then((m) => m.EuMap));
 import { useSite, useI18n } from "../lib/site";
 import { usePhone, PHONE_PLACEHOLDER } from "../lib/phone";
+import { track } from "../components/CookieConsent";
 
 const field = "w-full rounded-xl bg-paper border border-ink/10 px-4 py-3.5 text-[15px] outline-none placeholder:text-ink/35 focus:bg-white focus:border-ember focus:ring-4 focus:ring-ember/10 transition";
 
@@ -71,6 +72,12 @@ export default function ContactPage() {
         message: details ? `${form.message}\n\n---\n${details}` : form.message,
       });
       if (error) throw error;
+      // Poptávka do Google Analytics: jen volby z formuláře, žádné osobní údaje
+      track("generate_lead", {
+        form: "kontakt", language: locale,
+        stage: stage || "neuvedeno", services: topics.join(", ").slice(0, 100) || "neuvedeno",
+        budget: form.budget || "neuvedeno", has_company: form.company ? "ano" : "ne",
+      });
       setState("done");
     } catch (err) {
       console.error(err);

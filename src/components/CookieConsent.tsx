@@ -36,6 +36,16 @@ function loadGa() {
   document.head.appendChild(s);
 }
 
+/**
+ * Událost do Google Analytics. Odešle se jen se souhlasem (gtag existuje až po „Přijmout“).
+ * Nikdy sem neposílejte osobní údaje (jméno, e-mail, telefon, text zprávy).
+ */
+export function track(event: string, params: Record<string, string | number | undefined> = {}) {
+  const w = window as unknown as { gtag?: (...a: unknown[]) => void; __gaLoaded?: boolean };
+  if (!w.__gaLoaded || !w.gtag) return;
+  w.gtag("event", event, params);
+}
+
 /** Smaže cookies Google Analytics po odvolání souhlasu. */
 function clearGaCookies() {
   const host = location.hostname.replace(/^www\./, "");
@@ -55,7 +65,23 @@ export function CookieConsent() {
     else if (c === null) setOpen(true);
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_EVENT, reopen);
+    // Kliky na e-mail, telefon a tlačítka vedoucí na kontakt (jeden posluchač pro celý web)
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a");
+      const href = a?.getAttribute("href");
+      if (!a || !href) return;
+      const page = location.pathname;
+      if (href.startsWith("mailto:")) track("contact_click", { method: "email", page });
+      else if (href.startsWith("tel:")) track("contact_click", { method: "phone", page });
+      else if (/^\/(kontakt|en\/contact)(\?|$)/.test(href)) {
+        track("cta_click", { label: (a.textContent || "").trim().slice(0, 60), page, target: href });
+      }
+    };
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, reopen);
+      document.removeEventListener("click", onClick, true);
+    };
   }, []);
 
   if (!open) return null;
