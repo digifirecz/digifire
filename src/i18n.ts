@@ -1,3 +1,4 @@
+import { caseStudies } from "./case-studies";
 // Jazykové verze webu: čeština na kořeni (/…), angličtina pod /en/… s vlastními adresami.
 import * as cs from "./content";
 import * as en from "./content.en";
@@ -34,6 +35,9 @@ export function translatePath(pathname: string, to: Locale): string {
   for (const key of Object.keys(PATHS) as PageKey[]) {
     if (PATHS[key][from] === clean) return PATHS[key][to];
   }
+  // Případová studie: stejný slug v obou jazycích (/portfolio/x ↔ /en/portfolio/x)
+  const pf = `${PATHS.portfolio[from]}/`;
+  if (clean.startsWith(pf)) return `${PATHS.portfolio[to]}/${clean.slice(pf.length)}`;
   const prefix = `${PATHS.services[from]}/`;
   if (clean.startsWith(prefix)) {
     const slug = clean.slice(prefix.length);
@@ -48,5 +52,6 @@ export function allPaths(locale: Locale): string[] {
   return [
     ...(Object.keys(PATHS) as PageKey[]).map((k) => PATHS[k][locale]),
     ...contents[locale].services.map((s) => servicePath(locale, s.slug)),
+    ...caseStudies.map((c) => `${PATHS.portfolio[locale]}/${c.slug}`),
   ];
 }

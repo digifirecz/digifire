@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
         { source: "/sluzby", destination: "/cs/sluzby" },
         { source: "/sluzby/:slug", destination: "/cs/sluzby/:slug" },
         { source: "/portfolio", destination: "/cs/portfolio" },
+        { source: "/portfolio/:slug", destination: "/cs/portfolio/:slug" },
         { source: "/kontakt", destination: "/cs/kontakt" },
         { source: "/ochrana-osobnich-udaju", destination: "/cs/ochrana-osobnich-udaju" },
         { source: "/en/services", destination: "/en/sluzby" },

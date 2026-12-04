@@ -206,7 +206,16 @@ export const tools: { group: string; items: string[] }[] = [
 ];
 
 export const clients = cs.clients;
-export const references = cs.references;
+export const references: import("./content").Reference[] = [
+  {
+    kind: "ukázka", client: "Průtok", category: "Website & brand for a tradesman", slug: "prutok",
+    services: ["weby-a-e-shopy", "design-a-branding", "socialni-site"],
+    title: "A tradesman you can trust at first glance",
+    text: "A drain cleaning business in Brno. Our goal: people in an emergency should trust it at first glance and call right away.",
+    image: "/img/portfolio/prutok/web-d1.jpg",
+    did: ["Logo & brand guidelines", "Mobile-first website", "9 social media posts", "Vehicle wrap & stickers"],
+  },
+];
 export const testimonials = cs.testimonials;
 
 export const faq = [

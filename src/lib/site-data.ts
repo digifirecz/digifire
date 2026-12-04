@@ -59,7 +59,8 @@ export async function getSiteData(locale: Locale = "cs"): Promise<SiteData> {
         linkedin: pick(c.linkedin) ?? content.company.social.linkedin,
       },
     },
-    references: (references ?? content.references).map((r) => ({ ...r, did: Array.isArray(r.did) ? r.did : [] })),
+    // Reference z databáze jsou česky; bez nich se bere obsah podle jazyka (content.ts / content.en.ts)
+    references: (references ?? local.references).map((r) => ({ ...r, did: Array.isArray(r.did) ? r.did : [] })),
     testimonials: testimonials ?? content.testimonials,
     clients: clients ?? content.clients,
     // FAQ v administraci je česky → anglická verze bere překlad z content.en.ts

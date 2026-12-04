@@ -275,8 +275,21 @@ export type Reference = {
   url?: string;
   did: string[];
   result?: string;
+  /** Stránka projektu v portfoliu (src/case-studies.ts) – karta pak vede na ni */
+  slug?: string;
+  /** Použité služby (české slugy z `services`) – filtr v portfoliu */
+  services?: string[];
 };
-export const references: Reference[] = [];
+export const references: Reference[] = [
+  {
+    kind: "ukázka", client: "Průtok", category: "Web a značka pro řemeslníka", slug: "prutok",
+    services: ["weby-a-e-shopy", "design-a-branding", "socialni-site"],
+    title: "Řemeslník, kterému se dá věřit na první pohled",
+    text: "Firma na čištění odpadů v Brně. Chtěli jsme, aby jí lidé v nouzi na první pohled věřili a hned zavolali.",
+    image: "/img/portfolio/prutok/web-d1.jpg",
+    did: ["Logo a brand manuál", "Web pro mobil", "9 příspěvků na sítě", "Polep auta a samolepky"],
+  },
+];
 
 /**
  * Recenze klientů — jen skutečné, se souhlasem klienta. Zobrazí se, jakmile pole nebude prázdné.

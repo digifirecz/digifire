@@ -59,6 +59,8 @@ const cs = {
     client: "Klient",
     demo: "Ukázkový projekt",
     view: "Prohlédnout",
+    all: "Vše",
+    filterLabel: "Filtrovat podle služby",
   },
   faq: { eyebrow: "Než se ozvete", title: "Časté otázky" },
   contact: {
@@ -184,6 +186,8 @@ const en: Strings = {
     client: "Client",
     demo: "Demo project",
     view: "View",
+    all: "All",
+    filterLabel: "Filter by service",
   },
   faq: { eyebrow: "Before you get in touch", title: "Frequently asked questions" },
   contact: {
