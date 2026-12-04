@@ -287,7 +287,7 @@ export const testimonials: { quote: string; name: string; role: string; company:
 export const faq = [
   { q: "Kolik to stojí?", a: "Podle rozsahu. Po úvodním hovoru dostanete pevnou cenu, která se už nemění." },
   { q: "Musím objednat všechno?", a: "Ne. Začněte jednou službou a další přidejte, až budete chtít." },
-  { q: "Jak dlouho to trvá?", a: "Web obvykle 3–6 týdnů, správu sítí rozjedeme do 14 dnů. Přesný termín je součástí nabídky." },
+  { q: "Jak dlouho to trvá?", a: "Záleží na rozsahu, proto konkrétní termín dostanete v nabídce šité na míru. Jisté je, že domluva i práce jsou svižné: žádné dlouhé čekání ani zbytečné protahování." },
   { q: "Musíme se potkat osobně?", a: "Ne. Sídlíme v Brně a s klienty po celé ČR pracujeme online. Osobně přijedeme, když to dává smysl." },
   { q: "Co když budu chtít změny?", a: "Výsledky ukazujeme průběžně, takže změny řešíme hned, ne až na konci." },
 ];

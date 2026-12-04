@@ -212,7 +212,7 @@ export const testimonials = cs.testimonials;
 export const faq = [
   { q: "How much does it cost?", a: "It depends on the scope. After the intro call you get a fixed price that won't change." },
   { q: "Do I have to order everything?", a: "No. Start with one service and add more whenever you like." },
-  { q: "How long does it take?", a: "A website usually takes 3–6 weeks, and we get social media management going within 14 days. The exact timeline is part of the offer." },
+  { q: "How long does it take?", a: "It depends on the scope, so you get a specific timeline in your tailored offer. What we can promise is quick communication and swift delivery, with no long waits or unnecessary delays." },
   { q: "Do we need to meet in person?", a: "No. We're based in Brno and work online with clients across the Czech Republic. We'll come by in person when it makes sense." },
   { q: "What if I want changes?", a: "We show progress continuously, so changes are handled right away, not at the end." },
 ];
